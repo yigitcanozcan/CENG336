@@ -1,0 +1,252 @@
+[p GLOBOPT AUTOSTATIC IEEE_FLT IEEE_DBL LFSROK EMI_WORD ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip 18F8722 ]
+[d frameptr 4065 ]
+"7 /opt/microchip/xc8/v2.30/pic/sources/c99/common/aldiv.c
+[v ___aldiv __aldiv `(l  1 e 4 0 ]
+"7 /opt/microchip/xc8/v2.30/pic/sources/c99/common/almod.c
+[v ___almod __almod `(l  1 e 4 0 ]
+"7 /opt/microchip/xc8/v2.30/pic/sources/c99/common/awmod.c
+[v ___awmod __awmod `(i  1 e 2 0 ]
+"4 /opt/microchip/xc8/v2.30/pic/sources/c99/common/fleq.c
+[v ___fleq __fleq `(b  1 e 0 0 ]
+"62 /opt/microchip/xc8/v2.30/pic/sources/c99/common/float.c
+[v ___ftpack __ftpack `(f  1 e 4 0 ]
+"86 /opt/microchip/xc8/v2.30/pic/sources/c99/common/ftadd.c
+[v ___ftadd __ftadd `(f  1 e 4 0 ]
+"54 /opt/microchip/xc8/v2.30/pic/sources/c99/common/ftdiv.c
+[v ___ftdiv __ftdiv `(f  1 e 4 0 ]
+"62 /opt/microchip/xc8/v2.30/pic/sources/c99/common/ftmul.c
+[v ___ftmul __ftmul `(f  1 e 4 0 ]
+"19 /opt/microchip/xc8/v2.30/pic/sources/c99/common/ftsub.c
+[v ___ftsub __ftsub `(f  1 e 4 0 ]
+"10 /opt/microchip/xc8/v2.30/pic/sources/c99/common/sprcadd.c
+[v ___fladd __fladd `(d  1 e 4 0 ]
+"245
+[v ___flsub __flsub `(d  1 e 4 0 ]
+"11 /opt/microchip/xc8/v2.30/pic/sources/c99/common/sprcdiv.c
+[v ___fldiv __fldiv `(d  1 e 4 0 ]
+"8 /opt/microchip/xc8/v2.30/pic/sources/c99/common/sprcmul.c
+[v ___flmul __flmul `(d  1 e 4 0 ]
+"15 /opt/microchip/xc8/v2.30/pic/sources/c99/common/Umul32.c
+[v ___lmul __lmul `(ul  1 e 4 0 ]
+"91 /opt/microchip/xc8/v2.30/pic/sources/c99/common/Umul64.c
+[v ___omul __omul `(uo  1 e 8 0 ]
+"85 /home/bs2022/e2576262/Desktop/EmbeddNew/THE2-Starter/THE2/THE2-Starter.X/main.c
+[v _handleDisplay handleDisplay `(v  1 e 1 0 ]
+"108
+[v __init _init `(v  1 e 1 0 ]
+"117
+[v _setTimerInit setTimerInit `(v  1 e 1 0 ]
+[v i2_setTimerInit setTimerInit `(v  1 e 1 0 ]
+"121
+[v _start_game start_game `(v  1 e 1 0 ]
+"125
+[v _init init `(v  1 e 1 0 ]
+"160
+[v _initiateReset initiateReset `(v  1 e 1 0 ]
+"168
+[v _HandleInteruptNormalTimer HandleInteruptNormalTimer `(v  1 e 1 0 ]
+"197
+[v _HandleInteruptResetTimer HandleInteruptResetTimer `(v  1 e 1 0 ]
+"211
+[v _HandleInteruptTimer HandleInteruptTimer `(v  1 e 1 0 ]
+"229
+[v _HandleInterruptInt0 HandleInterruptInt0 `(v  1 e 1 0 ]
+"249
+[v _HandleInterrupt HandleInterrupt `IIH(v  1 e 1 0 ]
+"273
+[v _main main `(v  1 e 1 0 ]
+"4815 /opt/microchip/mplabx/v5.45/packs/Microchip/PIC18Fxxxx_DFP/1.2.26/xc8/pic/include/proc/pic18f8722.h
+[v _LATD LATD `VEuc  1 e 1 @3980 ]
+"5233
+[v _LATH LATH `VEuc  1 e 1 @3984 ]
+"5345
+[v _LATJ LATJ `VEuc  1 e 1 @3985 ]
+"5679
+[v _TRISB TRISB `VEuc  1 e 1 @3987 ]
+"6123
+[v _TRISD TRISD `VEuc  1 e 1 @3989 ]
+"6939
+[v _TRISH TRISH `VEuc  1 e 1 @3993 ]
+"7161
+[v _TRISJ TRISJ `VEuc  1 e 1 @3994 ]
+[s S78 . 1 `uc 1 T0PS 1 0 :3:0 
+`uc 1 PSA 1 0 :1:3 
+`uc 1 T0SE 1 0 :1:4 
+`uc 1 T0CS 1 0 :1:5 
+`uc 1 T08BIT 1 0 :1:6 
+`uc 1 TMR0ON 1 0 :1:7 
+]
+"12578
+[s S85 . 1 `uc 1 T0PS0 1 0 :1:0 
+`uc 1 T0PS1 1 0 :1:1 
+`uc 1 T0PS2 1 0 :1:2 
+`uc 1 T0PS3 1 0 :1:3 
+]
+[u S90 . 1 `S78 1 . 1 0 `S85 1 . 1 0 ]
+[v _T0CONbits T0CONbits `VES90  1 e 1 @4053 ]
+"12640
+[v _TMR0L TMR0L `VEuc  1 e 1 @4054 ]
+"12647
+[v _TMR0H TMR0H `VEuc  1 e 1 @4055 ]
+[s S29 . 1 `uc 1 RBIF 1 0 :1:0 
+`uc 1 INT0IF 1 0 :1:1 
+`uc 1 TMR0IF 1 0 :1:2 
+`uc 1 RBIE 1 0 :1:3 
+`uc 1 INT0IE 1 0 :1:4 
+`uc 1 TMR0IE 1 0 :1:5 
+`uc 1 PEIE_GIEL 1 0 :1:6 
+`uc 1 GIE_GIEH 1 0 :1:7 
+]
+"13144
+[s S38 . 1 `uc 1 . 1 0 :1:0 
+`uc 1 INT0F 1 0 :1:1 
+`uc 1 T0IF 1 0 :1:2 
+`uc 1 . 1 0 :1:3 
+`uc 1 INT0E 1 0 :1:4 
+`uc 1 T0IE 1 0 :1:5 
+`uc 1 PEIE 1 0 :1:6 
+`uc 1 GIE 1 0 :1:7 
+]
+[s S47 . 1 `uc 1 . 1 0 :6:0 
+`uc 1 GIEL 1 0 :1:6 
+`uc 1 GIEH 1 0 :1:7 
+]
+[u S51 . 1 `S29 1 . 1 0 `S38 1 . 1 0 `S47 1 . 1 0 ]
+[v _INTCONbits INTCONbits `VES51  1 e 1 @4082 ]
+"51 /home/bs2022/e2576262/Desktop/EmbeddNew/THE2-Starter/THE2/THE2-Starter.X/main.c
+[v _totalScore totalScore `l  1 e 4 0 ]
+"52
+[v _score score `i  1 e 2 0 ]
+"53
+[v _size size `i  1 e 2 0 ]
+"55
+[v _score_decrease_countdown score_decrease_countdown `i  1 e 2 0 ]
+"56
+[v _gravity_countdown gravity_countdown `i  1 e 2 0 ]
+"57
+[v _blink_countdown blink_countdown `i  1 e 2 0 ]
+"58
+[v _initializationCounter initializationCounter `i  1 e 2 0 ]
+"59
+[v _resetCountdown resetCountdown `i  1 e 2 0 ]
+"60
+[v _initialized initialized `i  1 e 2 0 ]
+"61
+[v _notOnReset notOnReset `i  1 e 2 0 ]
+"62
+[v _stateHolder stateHolder `i  1 e 2 0 ]
+"70
+[v _digits digits `[10]uc  1 e 10 0 ]
+"84
+[v _displayIndex displayIndex `i  1 e 2 0 ]
+"273
+[v _main main `(v  1 e 1 0 ]
+{
+"280
+} 0
+"125
+[v _init init `(v  1 e 1 0 ]
+{
+"154
+} 0
+"121
+[v _start_game start_game `(v  1 e 1 0 ]
+{
+"123
+} 0
+"117
+[v _setTimerInit setTimerInit `(v  1 e 1 0 ]
+{
+"120
+} 0
+"108
+[v __init _init `(v  1 e 1 0 ]
+{
+"113
+} 0
+"85
+[v _handleDisplay handleDisplay `(v  1 e 1 0 ]
+{
+"89
+[v handleDisplay@digit0 digit0 `i  1 a 2 38 ]
+"88
+[v handleDisplay@digit1 digit1 `i  1 a 2 36 ]
+"87
+[v handleDisplay@digit2 digit2 `i  1 a 2 34 ]
+"86
+[v handleDisplay@digit3 digit3 `i  1 a 2 32 ]
+"106
+} 0
+"7 /opt/microchip/xc8/v2.30/pic/sources/c99/common/almod.c
+[v ___almod __almod `(l  1 e 4 0 ]
+{
+"10
+[v ___almod@sign sign `uc  1 a 1 29 ]
+[v ___almod@counter counter `uc  1 a 1 28 ]
+"7
+[v ___almod@dividend dividend `l  1 p 4 20 ]
+[v ___almod@divisor divisor `l  1 p 4 24 ]
+"34
+} 0
+"7 /opt/microchip/xc8/v2.30/pic/sources/c99/common/aldiv.c
+[v ___aldiv __aldiv `(l  1 e 4 0 ]
+{
+"10
+[v ___aldiv@quotient quotient `l  1 a 4 16 ]
+"11
+[v ___aldiv@sign sign `uc  1 a 1 15 ]
+[v ___aldiv@counter counter `uc  1 a 1 14 ]
+"7
+[v ___aldiv@dividend dividend `l  1 p 4 6 ]
+[v ___aldiv@divisor divisor `l  1 p 4 10 ]
+"41
+} 0
+"249 /home/bs2022/e2576262/Desktop/EmbeddNew/THE2-Starter/THE2/THE2-Starter.X/main.c
+[v _HandleInterrupt HandleInterrupt `IIH(v  1 e 1 0 ]
+{
+"268
+} 0
+"117
+[v i2_setTimerInit setTimerInit `(v  1 e 1 0 ]
+{
+"120
+} 0
+"211
+[v _HandleInteruptTimer HandleInteruptTimer `(v  1 e 1 0 ]
+{
+"226
+} 0
+"197
+[v _HandleInteruptResetTimer HandleInteruptResetTimer `(v  1 e 1 0 ]
+{
+"209
+} 0
+"7 /opt/microchip/xc8/v2.30/pic/sources/c99/common/awmod.c
+[v ___awmod __awmod `(i  1 e 2 0 ]
+{
+"10
+[v ___awmod@sign sign `uc  1 a 1 5 ]
+[v ___awmod@counter counter `uc  1 a 1 4 ]
+"7
+[v ___awmod@dividend dividend `i  1 p 2 0 ]
+[v ___awmod@divisor divisor `i  1 p 2 2 ]
+"34
+} 0
+"168 /home/bs2022/e2576262/Desktop/EmbeddNew/THE2-Starter/THE2/THE2-Starter.X/main.c
+[v _HandleInteruptNormalTimer HandleInteruptNormalTimer `(v  1 e 1 0 ]
+{
+"195
+} 0
+"229
+[v _HandleInterruptInt0 HandleInterruptInt0 `(v  1 e 1 0 ]
+{
+"246
+} 0
+"160
+[v _initiateReset initiateReset `(v  1 e 1 0 ]
+{
+"165
+} 0

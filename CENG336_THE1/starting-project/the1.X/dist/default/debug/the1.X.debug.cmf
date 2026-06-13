@@ -1,0 +1,472 @@
+%CMF
+# %PSECTS Section
+# For each object file, details of its psects are enumerated here.
+# The begining of the section is indicated by %PSECTS.  The first
+# line indicates the name of the first object file, e.g.
+#    $foo.obj
+# Each line that follows describes a psect in that object file, until
+# the next object file.  The lines that describe a psect have the
+# format:
+#    <psect name> <class name> <space> <link address> <load addresses> <length> <delta>
+# All addresses and the length are given in unqualified hexadecimal
+# in delta units.  Any other numeric values are decimal.
+%PSECTS
+$build/default/debug/main.o
+resetVec CODE 0 1FFFC 1FFFC 4 1
+CODE - 0 0 0 226 1
+udata_acs COMRAM 1 0 0 15 1
+config CONFIG 4 300001 300001 D 1
+# %UNUSED Section
+# This section enumerates the unused ranges of each CLASS. Each entry
+# is described on a single line as follows:
+#    <class name> <range> <delta>
+# Addresses given in the range are in hexadecimal and units of delta.
+%UNUSED
+RAM 60-F5F 1
+SFR F60-FFF 1
+BANK0 60-FF 1
+BANK1 100-1FF 1
+BANK2 200-2FF 1
+BANK3 300-3FF 1
+BANK4 400-4FF 1
+BANK5 500-5FF 1
+BANK6 600-6FF 1
+BANK7 700-7FF 1
+BANK8 800-8FF 1
+BANK9 900-9FF 1
+CONST 226-1FFFB 1
+IDLOC 200000-200007 1
+SMALLCONST 1000-1FFFB 1
+CODE 226-1FFFB 1
+BANK10 A00-AFF 1
+BANK11 B00-BFF 1
+BANK12 C00-CFF 1
+BANK13 D00-DFF 1
+BANK14 E00-EFF 1
+BANK15 F00-F5F 1
+BIGRAM 226-F5F 1
+COMRAM 15-5F 1
+CONFIG 300000-300000 1
+EEDATA F00000-F003FF 1
+MEDIUMCONST 1000-FFFF 1
+MEDIUMCONST 11000-1FFFB 1
+# %LINETAB Section
+# This section enumerates the file/line to address mappings.
+# The beginning of the section is indicated by %LINETAB.
+# The first line indicates the name of the first object file, e.g.
+#   $foo.obj
+# Each line that follows describes a single mapping until the next
+# object file.  Mappings have the following format:
+#    <address> <psect name> <class name> ><line number>:<file name>
+# The address is absolute and given given in unqualified hex 
+# in delta units of the psect. All mappings within an object file
+# are in ascending order of addresses.
+# All other numeric values are in decimal.
+%LINETAB
+$build/default/debug/main.o
+0 CODE ABS >97:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+0 CODE ABS >98:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+2 CODE ABS >99:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+4 CODE ABS >100:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+6 CODE ABS >101:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+8 CODE ABS >102:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+A CODE ABS >103:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+C CODE ABS >104:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+E CODE ABS >105:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+10 CODE ABS >106:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+12 CODE ABS >107:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+14 CODE ABS >108:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+16 CODE ABS >109:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+18 CODE ABS >110:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1A CODE ABS >111:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1C CODE ABS >112:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1E CODE ABS >113:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+20 CODE ABS >114:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+22 CODE ABS >115:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+24 CODE ABS >116:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+26 CODE ABS >117:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+28 CODE ABS >118:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+2A CODE ABS >120:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+2C CODE ABS >121:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+2E CODE ABS >122:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+30 CODE ABS >124:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+32 CODE ABS >125:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+34 CODE ABS >128:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+38 CODE ABS >130:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+3A CODE ABS >132:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+3C CODE ABS >133:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+3E CODE ABS >134:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+40 CODE ABS >135:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+42 CODE ABS >136:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+44 CODE ABS >137:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+46 CODE ABS >138:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+48 CODE ABS >139:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+4A CODE ABS >140:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+4C CODE ABS >141:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+4E CODE ABS >142:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+50 CODE ABS >143:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+52 CODE ABS >145:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+54 CODE ABS >146:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+56 CODE ABS >147:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+58 CODE ABS >148:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+5A CODE ABS >149:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+5C CODE ABS >150:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+5E CODE ABS >151:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+60 CODE ABS >152:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+62 CODE ABS >153:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+64 CODE ABS >154:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+66 CODE ABS >155:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+68 CODE ABS >157:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+6A CODE ABS >158:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+6C CODE ABS >161:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+70 CODE ABS >163:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+70 CODE ABS >164:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+74 CODE ABS >165:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+78 CODE ABS >166:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+7C CODE ABS >169:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+7C CODE ABS >170:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+7E CODE ABS >171:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+80 CODE ABS >172:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+82 CODE ABS >173:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+84 CODE ABS >174:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+84 CODE ABS >175:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+84 CODE ABS >176:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+84 CODE ABS >177:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+86 CODE ABS >178:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+88 CODE ABS >179:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+8A CODE ABS >180:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+8C CODE ABS >181:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+8E CODE ABS >182:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+90 CODE ABS >183:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+92 CODE ABS >185:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+92 CODE ABS >186:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+94 CODE ABS >187:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+96 CODE ABS >188:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+98 CODE ABS >189:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+9A CODE ABS >191:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+9C CODE ABS >192:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+9E CODE ABS >193:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+A2 CODE ABS >194:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+A4 CODE ABS >197:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+A4 CODE ABS >199:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+A8 CODE ABS >201:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+AC CODE ABS >202:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+B0 CODE ABS >203:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+B4 CODE ABS >204:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+B8 CODE ABS >205:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+BC CODE ABS >206:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+C0 CODE ABS >207:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+C2 CODE ABS >209:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+C2 CODE ABS >210:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+C4 CODE ABS >211:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+C6 CODE ABS >212:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+CA CODE ABS >213:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+CC CODE ABS >215:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+CC CODE ABS >216:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+CE CODE ABS >217:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+D2 CODE ABS >218:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+D4 CODE ABS >219:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+D8 CODE ABS >220:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+DA CODE ABS >221:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+DA CODE ABS >222:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+DC CODE ABS >223:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+DE CODE ABS >224:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+E0 CODE ABS >225:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+E0 CODE ABS >226:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+E2 CODE ABS >227:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+E4 CODE ABS >228:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+E6 CODE ABS >229:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+E8 CODE ABS >230:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+EA CODE ABS >232:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+EA CODE ABS >233:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+EC CODE ABS >234:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+EE CODE ABS >235:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+F0 CODE ABS >236:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+F2 CODE ABS >237:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+F4 CODE ABS >238:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+F6 CODE ABS >239:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+F8 CODE ABS >240:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+FA CODE ABS >241:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+FC CODE ABS >242:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+FE CODE ABS >243:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+100 CODE ABS >244:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+102 CODE ABS >245:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+104 CODE ABS >247:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+106 CODE ABS >250:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+106 CODE ABS >251:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+108 CODE ABS >252:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+10A CODE ABS >253:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+10E CODE ABS >254:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+110 CODE ABS >255:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+112 CODE ABS >256:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+112 CODE ABS >257:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+114 CODE ABS >258:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+116 CODE ABS >259:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+11A CODE ABS >260:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+11C CODE ABS >261:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+11E CODE ABS >262:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+11E CODE ABS >263:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+120 CODE ABS >264:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+122 CODE ABS >265:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+126 CODE ABS >266:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+128 CODE ABS >267:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+12A CODE ABS >268:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+12A CODE ABS >269:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+12C CODE ABS >270:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+12E CODE ABS >271:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+132 CODE ABS >272:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+134 CODE ABS >273:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+136 CODE ABS >274:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+136 CODE ABS >275:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+138 CODE ABS >276:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+13A CODE ABS >277:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+13E CODE ABS >278:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+140 CODE ABS >279:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+142 CODE ABS >280:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+142 CODE ABS >281:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+144 CODE ABS >282:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+146 CODE ABS >283:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+14A CODE ABS >284:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+14C CODE ABS >285:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+14E CODE ABS >288:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+14E CODE ABS >289:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+150 CODE ABS >290:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+154 CODE ABS >291:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+156 CODE ABS >292:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+15A CODE ABS >293:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+15C CODE ABS >294:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+15C CODE ABS >295:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+15E CODE ABS >296:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+160 CODE ABS >297:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+162 CODE ABS >298:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+162 CODE ABS >299:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+164 CODE ABS >300:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+166 CODE ABS >301:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+168 CODE ABS >302:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+16A CODE ABS >303:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+16C CODE ABS >304:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+16E CODE ABS >305:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+170 CODE ABS >306:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+172 CODE ABS >308:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+172 CODE ABS >309:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+174 CODE ABS >310:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+178 CODE ABS >311:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+17A CODE ABS >312:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+17E CODE ABS >313:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+180 CODE ABS >314:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+180 CODE ABS >315:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+182 CODE ABS >316:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+184 CODE ABS >317:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+186 CODE ABS >318:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+186 CODE ABS >319:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+188 CODE ABS >320:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+18A CODE ABS >321:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+18C CODE ABS >322:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+18E CODE ABS >323:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+190 CODE ABS >324:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+192 CODE ABS >325:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+194 CODE ABS >326:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+196 CODE ABS >328:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+196 CODE ABS >329:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+198 CODE ABS >330:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+19C CODE ABS >331:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+19E CODE ABS >332:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1A2 CODE ABS >333:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1A4 CODE ABS >334:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1A4 CODE ABS >335:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1A6 CODE ABS >336:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1A8 CODE ABS >337:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1AA CODE ABS >338:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1AA CODE ABS >339:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1AC CODE ABS >340:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1AE CODE ABS >341:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1B0 CODE ABS >342:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1B2 CODE ABS >343:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1B4 CODE ABS >344:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1B6 CODE ABS >345:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1B8 CODE ABS >346:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1BA CODE ABS >348:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1BA CODE ABS >349:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1BC CODE ABS >350:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1C0 CODE ABS >351:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1C2 CODE ABS >352:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1C6 CODE ABS >353:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1C8 CODE ABS >354:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1C8 CODE ABS >355:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1CA CODE ABS >356:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1CC CODE ABS >357:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1CE CODE ABS >358:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1CE CODE ABS >359:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1D0 CODE ABS >360:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1D2 CODE ABS >361:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1D4 CODE ABS >362:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1D6 CODE ABS >363:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1D8 CODE ABS >364:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1DA CODE ABS >365:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1DC CODE ABS >366:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1DE CODE ABS >368:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1DE CODE ABS >369:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1E0 CODE ABS >370:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1E4 CODE ABS >371:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1E6 CODE ABS >372:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1EA CODE ABS >373:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1EC CODE ABS >374:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1EC CODE ABS >375:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1EE CODE ABS >376:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1F0 CODE ABS >377:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1F2 CODE ABS >378:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1F2 CODE ABS >379:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1F4 CODE ABS >380:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1F6 CODE ABS >381:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1F8 CODE ABS >382:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1FA CODE ABS >383:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1FC CODE ABS >384:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1FE CODE ABS >385:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+200 CODE ABS >386:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+202 CODE ABS >388:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+202 CODE ABS >389:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+204 CODE ABS >390:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+208 CODE ABS >391:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+20A CODE ABS >392:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+20E CODE ABS >393:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+210 CODE ABS >394:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+210 CODE ABS >395:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+212 CODE ABS >396:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+214 CODE ABS >397:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+216 CODE ABS >398:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+216 CODE ABS >399:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+218 CODE ABS >400:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+21A CODE ABS >401:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+21C CODE ABS >402:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+21E CODE ABS >403:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+220 CODE ABS >404:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+222 CODE ABS >405:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+224 CODE ABS >406:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1FFFC resetVec CODE >93:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+1FFFC resetVec CODE >94:/home/bs2021/e2521847/Desktop/CENG336_THE/starting-project/the1.X/main.s
+# %SYMTAB Section
+# An enumeration of all symbols in the program.
+# The beginning of the section is indicated by %SYMTAB.
+# Each line describes a single symbol as follows:
+#    <label> <value> [-]<load-adj> <class> <space> <psect> <file-name>
+# The value and load-adj are both in unqualified hexadecimal.
+# All other numeric values are in decimal.  The load-adj is the
+# quantity one needs to add to the symbol value in order to obtain the load
+# address of the symbol.  This value may be signed. If the symbol
+# was defined in a psect then <psect> will be "-". File-name
+# is the name of the object file in which the symbol was defined.
+%SYMTAB
+__Hspace_0 20000 0 ABS 0 - -
+__Hspace_1 15 0 ABS 0 - -
+__Hspace_3 0 0 ABS 0 - -
+__Hspace_4 60000F 0 ABS 0 - -
+index0 C 0 COMRAM 1 udata_acs build/default/debug/main.o
+index1 D 0 COMRAM 1 udata_acs build/default/debug/main.o
+index2 E 0 COMRAM 1 udata_acs build/default/debug/main.o
+index3 F 0 COMRAM 1 udata_acs build/default/debug/main.o
+index4 10 0 COMRAM 1 udata_acs build/default/debug/main.o
+index5 11 0 COMRAM 1 udata_acs build/default/debug/main.o
+__Hudata_bank0 226 0 ABS 0 udata_bank0 -
+__Hudata_bank1 226 0 ABS 0 udata_bank1 -
+__Hudata_bank2 226 0 ABS 0 udata_bank2 -
+__Hudata_bank3 226 0 ABS 0 udata_bank3 -
+__Hudata_bank4 226 0 ABS 0 udata_bank4 -
+__Hudata_bank5 226 0 ABS 0 udata_bank5 -
+__Hudata_bank6 226 0 ABS 0 udata_bank6 -
+__Hudata_bank7 226 0 ABS 0 udata_bank7 -
+__Hudata_bank8 226 0 ABS 0 udata_bank8 -
+__Hudata_bank9 226 0 ABS 0 udata_bank9 -
+ten 12 0 COMRAM 1 udata_acs build/default/debug/main.o
+loop1 6 0 COMRAM 1 udata_acs build/default/debug/main.o
+loop2 7 0 COMRAM 1 udata_acs build/default/debug/main.o
+loop3 8 0 COMRAM 1 udata_acs build/default/debug/main.o
+__LresetVec 226 0 ABS 0 resetVec -
+led_counter1 9 0 COMRAM 1 udata_acs build/default/debug/main.o
+led_counter2 A 0 COMRAM 1 udata_acs build/default/debug/main.o
+__Hudata_bank10 226 0 ABS 0 udata_bank10 -
+__Hudata_bank11 226 0 ABS 0 udata_bank11 -
+__Hudata_bank12 226 0 ABS 0 udata_bank12 -
+__Hudata_bank13 226 0 ABS 0 udata_bank13 -
+__Hudata_bank14 226 0 ABS 0 udata_bank14 -
+__Hudata_bank15 226 0 ABS 0 udata_bank15 -
+__HresetVec 226 0 ABS 0 resetVec -
+seq_index B 0 COMRAM 1 udata_acs build/default/debug/main.o
+__Hedata 226 0 ABS 0 edata -
+__Hudata 226 0 ABS 0 udata -
+__Hconfig 30000E 0 CONFIG 4 config -
+__Ledata 226 0 ABS 0 edata -
+__Ludata 226 0 ABS 0 udata -
+__HCODE 226 0 ABS 0 CODE -
+__Hcode 226 0 ABS 0 code -
+__Hdata 226 0 ABS 0 data -
+__LCODE 0 0 ABS 0 CODE -
+__Lcode 226 0 ABS 0 code -
+__Ldata 226 0 ABS 0 data -
+__S0 20000 0 ABS 0 - -
+__S1 15 0 ABS 0 - -
+__S3 0 0 ABS 0 - -
+__Ludata_bank10 226 0 ABS 0 udata_bank10 -
+__Ludata_bank11 226 0 ABS 0 udata_bank11 -
+__Ludata_bank12 226 0 ABS 0 udata_bank12 -
+__Ludata_bank13 226 0 ABS 0 udata_bank13 -
+__Ludata_bank14 226 0 ABS 0 udata_bank14 -
+__Ludata_bank15 226 0 ABS 0 udata_bank15 -
+pause_flag 14 0 COMRAM 1 udata_acs build/default/debug/main.o
+__Lconfig 0 0 CONFIG 4 config -
+buttons_pressed 13 0 COMRAM 1 udata_acs build/default/debug/main.o
+__Lspace_0 0 0 ABS 0 - -
+__Lspace_1 0 0 ABS 0 - -
+__Lspace_3 0 0 ABS 0 - -
+__Lspace_4 0 0 ABS 0 - -
+__Ludata_bank0 226 0 ABS 0 udata_bank0 -
+__Ludata_bank1 226 0 ABS 0 udata_bank1 -
+__Ludata_bank2 226 0 ABS 0 udata_bank2 -
+__Ludata_bank3 226 0 ABS 0 udata_bank3 -
+__Ludata_bank4 226 0 ABS 0 udata_bank4 -
+__Ludata_bank5 226 0 ABS 0 udata_bank5 -
+__Ludata_bank6 226 0 ABS 0 udata_bank6 -
+__Ludata_bank7 226 0 ABS 0 udata_bank7 -
+__Ludata_bank8 226 0 ABS 0 udata_bank8 -
+__Ludata_bank9 226 0 ABS 0 udata_bank9 -
+__Hudata_acs 226 0 ABS 0 udata_acs -
+digit1 0 0 COMRAM 1 udata_acs build/default/debug/main.o
+digit2 1 0 COMRAM 1 udata_acs build/default/debug/main.o
+digit3 2 0 COMRAM 1 udata_acs build/default/debug/main.o
+digit4 3 0 COMRAM 1 udata_acs build/default/debug/main.o
+digit5 4 0 COMRAM 1 udata_acs build/default/debug/main.o
+digit6 5 0 COMRAM 1 udata_acs build/default/debug/main.o
+__Ludata_acs 226 0 ABS 0 udata_acs -
+# %SPLITSTAB Section
+# This section enumerates all the psect splits performed by the assembler.
+# The beginning of the section is indicated by %SPLITSTAB.
+# Each line is a record a particular split, where the parent psect is on
+# the left and the child on the right.  Note that a child psect is always
+# split form the top of the parent psect. All splits from a given parent
+# are listed in the order in which they occurred.
+%SPLITSTAB
+# %DABS Section
+# This section contains a table of all usuage of the assember
+# directive DABS in the program. Each line has the following format:
+#   <name> <space> <address> <size>
+# If the DABS was originally labelled then that shall be <name>,
+# otherwise name will be "-".  The <space> number is in decimal.
+# <address> and <size> are in byte units as unqaulified hexadecimal
+%DABS
+# %SEGMENTS Section
+# This sections enumerates the segments of the program.  Each segment
+# is described on a single line as follows:
+#    <name> <space> <link address> <file address> <size> <delta>
+# Addresses and size are in unqualified hexadecimal.  The link address
+# and size are in units of delta. The file address is in units of bytes.
+# All other numeric quantities are in decimal.
+%SEGMENTS
+resetVec 0 1FFFC 1FFFC 4 1
+udata_acs 1 0 0 15 1
+# %NOTES Section
+# This section contains data of all the note-psects.  The beginning of the section
+# is indicated by %NOTES. The first line indicates the name and decimal
+# byte-length of the first note-psect, e.g.
+#   $codecov_info_hdr 16
+# Each line that follows contains the byte-data of the psect in hexadecimal as a
+# space-separated list. These lines are limited to 16 bytes of data.
+%NOTES

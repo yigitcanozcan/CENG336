@@ -1,0 +1,2453 @@
+
+
+Microchip MPLAB XC8 Assembler V2.30 build 20200825195618 
+                                                                                               Sat Apr 26 17:15:09 2025
+
+Microchip MPLAB XC8 C Compiler v2.30 (Free license) build 20200825195618 Og1 
+     1                           	processor	18F8722
+     2                           	fnconf	rparam,??,?,0
+     3                           	pagewidth 120
+     4                           	opt	flic
+     5                           	psect	idataCOMRAM,global,class=CODE,delta=1,noexec
+     6                           	psect	cinit,global,reloc=2,class=CODE,delta=1
+     7                           	psect	bssCOMRAM,global,class=COMRAM,space=1,delta=1,lowdata,noexec
+     8                           	psect	dataCOMRAM,global,class=COMRAM,space=1,delta=1,lowdata,noexec
+     9                           	psect	cstackCOMRAM,global,class=COMRAM,space=1,delta=1,lowdata,noexec
+    10                           	psect	text0,global,reloc=2,class=CODE,delta=1
+    11                           	psect	text1,global,reloc=2,class=CODE,delta=1
+    12                           	psect	text2,global,reloc=2,class=CODE,delta=1
+    13                           	psect	text3,global,reloc=2,class=CODE,delta=1
+    14                           	psect	text4,global,reloc=2,class=CODE,delta=1
+    15                           	psect	text5,global,reloc=2,class=CODE,delta=1
+    16                           	psect	text6,global,reloc=2,class=CODE,delta=1,group=1
+    17                           	psect	text7,global,reloc=2,class=CODE,delta=1,group=1
+    18                           	psect	intcode,global,reloc=2,class=CODE,delta=1
+    19                           	psect	intcode_body,global,reloc=2,class=CODE,delta=1
+    20                           	psect	text9,global,reloc=2,class=CODE,delta=1
+    21                           	psect	text10,global,reloc=2,class=CODE,delta=1
+    22                           	psect	text11,global,reloc=2,class=CODE,delta=1
+    23                           	psect	text12,global,reloc=2,class=CODE,delta=1
+    24                           	psect	intsave_regs,global,class=BIGRAM,space=1,delta=1,noexec
+    25                           	psect	rparam,global,class=COMRAM,space=1,delta=1,noexec
+    26                           	psect	temp,global,ovrld,common,class=COMRAM,space=1,delta=1
+    27                           	psect	idloc,global,abs,ovrld,class=IDLOC,space=5,delta=1,noexec
+    28                           	psect	config,global,abs,ovrld,class=CONFIG,space=4,delta=1,noexec
+    29  0000                     
+    30                           ; Version 2.20
+    31                           ; Generated 12/02/2020 GMT
+    32                           ; 
+    33                           ; Copyright © 2020, Microchip Technology Inc. and its subsidiaries ("Microchip")
+    34                           ; All rights reserved.
+    35                           ; 
+    36                           ; This software is developed by Microchip Technology Inc. and its subsidiaries ("Microch
+      +                          ip").
+    37                           ; 
+    38                           ; Redistribution and use in source and binary forms, with or without modification, are
+    39                           ; permitted provided that the following conditions are met:
+    40                           ; 
+    41                           ;     1. Redistributions of source code must retain the above copyright notice, this lis
+      +                          t of
+    42                           ;        conditions and the following disclaimer.
+    43                           ; 
+    44                           ;     2. Redistributions in binary form must reproduce the above copyright notice, this 
+      +                          list
+    45                           ;        of conditions and the following disclaimer in the documentation and/or other
+    46                           ;        materials provided with the distribution.
+    47                           ; 
+    48                           ;     3. Microchip's name may not be used to endorse or promote products derived from th
+      +                          is
+    49                           ;        software without specific prior written permission.
+    50                           ; 
+    51                           ; THIS SOFTWARE IS PROVIDED BY MICROCHIP "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+    52                           ; INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS F
+      +                          OR
+    53                           ; PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL MICROCHIP BE LIABLE FOR ANY DIRECT, INDIREC
+      +                          T,
+    54                           ; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO
+    55                           ; PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA OR PROFITS; OR BUSINESS
+    56                           ; INTERRUPTION) HOWSOEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, ST
+      +                          RICT
+    57                           ; LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE U
+      +                          SE OF
+    58                           ; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    59                           ; 
+    60                           ; 
+    61                           ; Code-generator required, PIC18F8722 Definitions
+    62                           ; 
+    63                           ; SFR Addresses
+    64  0000                     
+    65                           	psect	idataCOMRAM
+    66  0005FA                     __pidataCOMRAM:
+    67                           	callstack 0
+    68                           
+    69                           ;initializer for _digits
+    70  0005FA  3F                 	db	63
+    71  0005FB  06                 	db	6
+    72  0005FC  5B                 	db	91
+    73  0005FD  4F                 	db	79
+    74  0005FE  66                 	db	102
+    75  0005FF  6D                 	db	109
+    76  000600  7D                 	db	125
+    77  000601  07                 	db	7
+    78  000602  7F                 	db	127
+    79  000603  6F                 	db	111
+    80                           
+    81                           ;initializer for _initializationCounter
+    82  000604  00C8               	dw	200
+    83                           
+    84                           ;initializer for _blink_countdown
+    85  000606  0064               	dw	100
+    86                           
+    87                           ;initializer for _gravity_countdown
+    88  000608  0046               	dw	70
+    89                           
+    90                           ;initializer for _score_decrease_countdown
+    91  00060A  00C8               	dw	200
+    92                           
+    93                           ;initializer for _size
+    94  00060C  0001               	dw	1
+    95                           
+    96                           ;initializer for _score
+    97  00060E  0064               	dw	100
+    98  0000                     _TRISJ	set	3994
+    99  0000                     _TRISH	set	3993
+   100  0000                     _TRISD	set	3989
+   101  0000                     _TRISB	set	3987
+   102  0000                     _LATD	set	3980
+   103  0000                     _LATJ	set	3985
+   104  0000                     _LATH	set	3984
+   105  0000                     _T0CONbits	set	4053
+   106  0000                     _TMR0L	set	4054
+   107  0000                     _TMR0H	set	4055
+   108  0000                     _INTCONbits	set	4082
+   109                           
+   110                           ; #config settings
+   111                           
+   112                           	psect	cinit
+   113  0005A4                     __pcinit:
+   114                           	callstack 0
+   115  0005A4                     start_initialization:
+   116                           	callstack 0
+   117  0005A4                     __initialization:
+   118                           	callstack 0
+   119                           
+   120                           ; Initialize objects allocated to COMRAM (22 bytes)
+   121                           ; load TBLPTR registers with __pidataCOMRAM
+   122  0005A4  0EFA               	movlw	low __pidataCOMRAM
+   123  0005A6  6EF6               	movwf	tblptrl,c
+   124  0005A8  0E05               	movlw	high __pidataCOMRAM
+   125  0005AA  6EF7               	movwf	tblptrh,c
+   126  0005AC  0E00               	movlw	low (__pidataCOMRAM shr (0+16))
+   127  0005AE  6EF8               	movwf	tblptru,c
+   128  0005B0  EE00  F027         	lfsr	0,__pdataCOMRAM
+   129  0005B4  EE10 F016          	lfsr	1,22
+   130  0005B8                     copy_data0:
+   131  0005B8  0009               	tblrd		*+
+   132  0005BA  CFF5 FFEE          	movff	tablat,postinc0
+   133  0005BE  50E5               	movf	postdec1,w,c
+   134  0005C0  50E1               	movf	fsr1l,w,c
+   135  0005C2  E1FA               	bnz	copy_data0
+   136                           
+   137                           ; Clear objects allocated to COMRAM (8 bytes)
+   138  0005C4  EE00  F03D         	lfsr	0,__pbssCOMRAM
+   139  0005C8  0E08               	movlw	8
+   140  0005CA                     clear_0:
+   141  0005CA  6AEE               	clrf	postinc0,c
+   142  0005CC  06E8               	decf	wreg,f,c
+   143  0005CE  E1FD               	bnz	clear_0
+   144  0005D0                     end_of_initialization:
+   145                           	callstack 0
+   146  0005D0                     __end_of__initialization:
+   147                           	callstack 0
+   148  0005D0  9045               	bcf	int$flags,0,c	;clear compiler interrupt flag (level 1)
+   149  0005D2  9245               	bcf	int$flags,1,c	;clear compiler interrupt flag (level 2)
+   150  0005D4  0100               	movlb	0
+   151  0005D6  EF08  F003         	goto	_main	;jump to C main() function
+   152                           
+   153                           	psect	bssCOMRAM
+   154  00003D                     __pbssCOMRAM:
+   155                           	callstack 0
+   156  00003D                     _totalScore:
+   157                           	callstack 0
+   158  00003D                     	ds	4
+   159  000041                     _displayIndex:
+   160                           	callstack 0
+   161  000041                     	ds	2
+   162  000043                     _initialized:
+   163                           	callstack 0
+   164  000043                     	ds	2
+   165                           
+   166                           	psect	dataCOMRAM
+   167  000027                     __pdataCOMRAM:
+   168                           	callstack 0
+   169  000027                     _digits:
+   170                           	callstack 0
+   171  000027                     	ds	10
+   172  000031                     _initializationCounter:
+   173                           	callstack 0
+   174  000031                     	ds	2
+   175  000033                     _blink_countdown:
+   176                           	callstack 0
+   177  000033                     	ds	2
+   178  000035                     _gravity_countdown:
+   179                           	callstack 0
+   180  000035                     	ds	2
+   181  000037                     _score_decrease_countdown:
+   182                           	callstack 0
+   183  000037                     	ds	2
+   184  000039                     _size:
+   185                           	callstack 0
+   186  000039                     	ds	2
+   187  00003B                     _score:
+   188                           	callstack 0
+   189  00003B                     	ds	2
+   190                           
+   191                           	psect	cstackCOMRAM
+   192  000001                     __pcstackCOMRAM:
+   193                           	callstack 0
+   194  000001                     ??_HandleInteruptNormalTimer:
+   195  000001                     ??_HandleInterruptInt0:
+   196  000001                     
+   197                           ; 1 bytes @ 0x0
+   198  000001                     	ds	2
+   199  000003                     
+   200                           ; 1 bytes @ 0x2
+   201  000003                     	ds	2
+   202  000005                     ?___aldiv:
+   203                           	callstack 0
+   204  000005                     ___aldiv@dividend:
+   205                           	callstack 0
+   206                           
+   207                           ; 4 bytes @ 0x4
+   208  000005                     	ds	4
+   209  000009                     ___aldiv@divisor:
+   210                           	callstack 0
+   211                           
+   212                           ; 4 bytes @ 0x8
+   213  000009                     	ds	4
+   214  00000D                     ___aldiv@counter:
+   215                           	callstack 0
+   216                           
+   217                           ; 1 bytes @ 0xC
+   218  00000D                     	ds	1
+   219  00000E                     ___aldiv@sign:
+   220                           	callstack 0
+   221                           
+   222                           ; 1 bytes @ 0xD
+   223  00000E                     	ds	1
+   224  00000F                     ___aldiv@quotient:
+   225                           	callstack 0
+   226                           
+   227                           ; 4 bytes @ 0xE
+   228  00000F                     	ds	4
+   229  000013                     ?___almod:
+   230                           	callstack 0
+   231  000013                     ___almod@dividend:
+   232                           	callstack 0
+   233                           
+   234                           ; 4 bytes @ 0x12
+   235  000013                     	ds	4
+   236  000017                     ___almod@divisor:
+   237                           	callstack 0
+   238                           
+   239                           ; 4 bytes @ 0x16
+   240  000017                     	ds	4
+   241  00001B                     ___almod@counter:
+   242                           	callstack 0
+   243                           
+   244                           ; 1 bytes @ 0x1A
+   245  00001B                     	ds	1
+   246  00001C                     ___almod@sign:
+   247                           	callstack 0
+   248                           
+   249                           ; 1 bytes @ 0x1B
+   250  00001C                     	ds	1
+   251  00001D                     ??_handleDisplay:
+   252                           
+   253                           ; 1 bytes @ 0x1C
+   254  00001D                     	ds	2
+   255  00001F                     handleDisplay@digit3:
+   256                           	callstack 0
+   257                           
+   258                           ; 2 bytes @ 0x1E
+   259  00001F                     	ds	2
+   260  000021                     handleDisplay@digit2:
+   261                           	callstack 0
+   262                           
+   263                           ; 2 bytes @ 0x20
+   264  000021                     	ds	2
+   265  000023                     handleDisplay@digit1:
+   266                           	callstack 0
+   267                           
+   268                           ; 2 bytes @ 0x22
+   269  000023                     	ds	2
+   270  000025                     handleDisplay@digit0:
+   271                           	callstack 0
+   272                           
+   273                           ; 2 bytes @ 0x24
+   274  000025                     	ds	2
+   275  000027                     
+   276                           ; 1 bytes @ 0x26
+   277 ;;
+   278 ;;Main: autosize = 0, tempsize = 0, incstack = 0, save=0
+   279 ;;
+   280 ;; *************** function _main *****************
+   281 ;; Defined at:
+   282 ;;		line 238 in file "main.c"
+   283 ;; Parameters:    Size  Location     Type
+   284 ;;		None
+   285 ;; Auto vars:     Size  Location     Type
+   286 ;;		None
+   287 ;; Return value:  Size  Location     Type
+   288 ;;                  1    wreg      void 
+   289 ;; Registers used:
+   290 ;;		wreg, fsr2l, fsr2h, status,2, status,0, cstack
+   291 ;; Tracked objects:
+   292 ;;		On entry : 0/0
+   293 ;;		On exit  : 0/0
+   294 ;;		Unchanged: 0/0
+   295 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7   BANK8   BANK9  BANK10  BANK1
+      +1  BANK12  BANK13  BANK14  BANK15
+   296 ;;      Params:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   297 ;;      Locals:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   298 ;;      Temps:          0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   299 ;;      Totals:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   300 ;;Total ram usage:        0 bytes
+   301 ;; Hardware stack levels required when called:    7
+   302 ;; This function calls:
+   303 ;;		_handleDisplay
+   304 ;;		_init
+   305 ;; This function is called by:
+   306 ;;		Startup code after reset
+   307 ;; This function uses a non-reentrant model
+   308 ;;
+   309                           
+   310                           	psect	text0
+   311  000610                     __ptext0:
+   312                           	callstack 0
+   313  000610                     _main:
+   314                           	callstack 24
+   315  000610                     
+   316                           ;main.c: 240:     init();
+   317  000610  ECB6  F002         	call	_init	;wreg free
+   318  000614                     l99:
+   319                           
+   320                           ;main.c: 242:         handleDisplay();
+   321  000614  EC09  F000         	call	_handleDisplay	;wreg free
+   322  000618  EF0A  F003         	goto	l99
+   323  00061C  EF07  F000         	goto	start
+   324  000620                     __end_of_main:
+   325                           	callstack 0
+   326                           
+   327 ;; *************** function _init *****************
+   328 ;; Defined at:
+   329 ;;		line 121 in file "main.c"
+   330 ;; Parameters:    Size  Location     Type
+   331 ;;		None
+   332 ;; Auto vars:     Size  Location     Type
+   333 ;;		None
+   334 ;; Return value:  Size  Location     Type
+   335 ;;                  1    wreg      void 
+   336 ;; Registers used:
+   337 ;;		wreg, fsr2l, fsr2h, status,2, status,0, cstack
+   338 ;; Tracked objects:
+   339 ;;		On entry : 0/0
+   340 ;;		On exit  : 0/0
+   341 ;;		Unchanged: 0/0
+   342 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7   BANK8   BANK9  BANK10  BANK1
+      +1  BANK12  BANK13  BANK14  BANK15
+   343 ;;      Params:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   344 ;;      Locals:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   345 ;;      Temps:          0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   346 ;;      Totals:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   347 ;;Total ram usage:        0 bytes
+   348 ;; Hardware stack levels used:    1
+   349 ;; Hardware stack levels required when called:    6
+   350 ;; This function calls:
+   351 ;;		__init
+   352 ;;		_setTimerInit
+   353 ;;		_start_game
+   354 ;; This function is called by:
+   355 ;;		_main
+   356 ;; This function uses a non-reentrant model
+   357 ;;
+   358                           
+   359                           	psect	text1
+   360  00056C                     __ptext1:
+   361                           	callstack 0
+   362  00056C                     _init:
+   363                           	callstack 24
+   364  00056C                     
+   365                           ;main.c: 123:     INTCONbits.GIE = 0;
+   366  00056C  9EF2               	bcf	242,7,c	;volatile
+   367                           
+   368                           ;main.c: 124:     T0CONbits.TMR0ON = 0;
+   369  00056E  9ED5               	bcf	213,7,c	;volatile
+   370  000570                     
+   371                           ;main.c: 126:     TRISB = 0x01;
+   372  000570  0E01               	movlw	1
+   373  000572  6E93               	movwf	147,c	;volatile
+   374                           
+   375                           ;main.c: 127:     TRISD = 0x00;
+   376  000574  0E00               	movlw	0
+   377  000576  6E95               	movwf	149,c	;volatile
+   378                           
+   379                           ;main.c: 128:     TRISH = 0x00;
+   380  000578  0E00               	movlw	0
+   381  00057A  6E99               	movwf	153,c	;volatile
+   382                           
+   383                           ;main.c: 129:     TRISJ = 0x00;
+   384  00057C  0E00               	movlw	0
+   385  00057E  6E9A               	movwf	154,c	;volatile
+   386  000580                     
+   387                           ;main.c: 131:     INTCONbits.PEIE = 1;
+   388  000580  8CF2               	bsf	242,6,c	;volatile
+   389  000582                     
+   390                           ;main.c: 132:     INTCONbits.TMR0IE = 1;
+   391  000582  8AF2               	bsf	242,5,c	;volatile
+   392  000584                     
+   393                           ;main.c: 135:     T0CONbits.T08BIT=0;
+   394  000584  9CD5               	bcf	213,6,c	;volatile
+   395  000586                     
+   396                           ;main.c: 136:     T0CONbits.T0CS = 0;
+   397  000586  9AD5               	bcf	213,5,c	;volatile
+   398  000588                     
+   399                           ;main.c: 137:     T0CONbits.PSA = 0;
+   400  000588  96D5               	bcf	213,3,c	;volatile
+   401  00058A                     
+   402                           ;main.c: 138:     T0CONbits.T0PS0 = 1;
+   403  00058A  80D5               	bsf	213,0,c	;volatile
+   404  00058C                     
+   405                           ;main.c: 139:     T0CONbits.T0PS1 = 1;
+   406  00058C  82D5               	bsf	213,1,c	;volatile
+   407  00058E                     
+   408                           ;main.c: 140:     T0CONbits.T0PS2 = 0;
+   409  00058E  94D5               	bcf	213,2,c	;volatile
+   410  000590                     
+   411                           ;main.c: 141:     setTimerInit();
+   412  000590  EC10  F003         	call	_setTimerInit	;wreg free
+   413  000594                     
+   414                           ;main.c: 144:     INTCONbits.GIE = 1;
+   415  000594  8EF2               	bsf	242,7,c	;volatile
+   416  000596                     
+   417                           ;main.c: 145:     T0CONbits.TMR0ON = 1;
+   418  000596  8ED5               	bsf	213,7,c	;volatile
+   419  000598                     
+   420                           ;main.c: 146:     _init();
+   421  000598  ECED  F002         	call	__init	;wreg free
+   422  00059C                     
+   423                           ;main.c: 147:     INTCONbits.INT0IE = 1;
+   424  00059C  88F2               	bsf	242,4,c	;volatile
+   425  00059E                     
+   426                           ;main.c: 148:     start_game();
+   427  00059E  EC1A  F003         	call	_start_game	;wreg free
+   428  0005A2  0012               	return		;funcret
+   429  0005A4                     __end_of_init:
+   430                           	callstack 0
+   431                           
+   432 ;; *************** function _start_game *****************
+   433 ;; Defined at:
+   434 ;;		line 117 in file "main.c"
+   435 ;; Parameters:    Size  Location     Type
+   436 ;;		None
+   437 ;; Auto vars:     Size  Location     Type
+   438 ;;		None
+   439 ;; Return value:  Size  Location     Type
+   440 ;;                  1    wreg      void 
+   441 ;; Registers used:
+   442 ;;		wreg, status,2
+   443 ;; Tracked objects:
+   444 ;;		On entry : 0/0
+   445 ;;		On exit  : 0/0
+   446 ;;		Unchanged: 0/0
+   447 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7   BANK8   BANK9  BANK10  BANK1
+      +1  BANK12  BANK13  BANK14  BANK15
+   448 ;;      Params:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   449 ;;      Locals:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   450 ;;      Temps:          0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   451 ;;      Totals:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   452 ;;Total ram usage:        0 bytes
+   453 ;; Hardware stack levels used:    1
+   454 ;; Hardware stack levels required when called:    3
+   455 ;; This function calls:
+   456 ;;		Nothing
+   457 ;; This function is called by:
+   458 ;;		_init
+   459 ;; This function uses a non-reentrant model
+   460 ;;
+   461                           
+   462                           	psect	text2
+   463  000634                     __ptext2:
+   464                           	callstack 0
+   465  000634                     _start_game:
+   466                           	callstack 26
+   467  000634                     
+   468                           ;main.c: 118:     LATD = 0x81;
+   469  000634  0E81               	movlw	129
+   470  000636  6E8C               	movwf	140,c	;volatile
+   471  000638  0012               	return		;funcret
+   472  00063A                     __end_of_start_game:
+   473                           	callstack 0
+   474                           
+   475 ;; *************** function _setTimerInit *****************
+   476 ;; Defined at:
+   477 ;;		line 113 in file "main.c"
+   478 ;; Parameters:    Size  Location     Type
+   479 ;;		None
+   480 ;; Auto vars:     Size  Location     Type
+   481 ;;		None
+   482 ;; Return value:  Size  Location     Type
+   483 ;;                  1    wreg      void 
+   484 ;; Registers used:
+   485 ;;		wreg, status,2
+   486 ;; Tracked objects:
+   487 ;;		On entry : 0/0
+   488 ;;		On exit  : 0/0
+   489 ;;		Unchanged: 0/0
+   490 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7   BANK8   BANK9  BANK10  BANK1
+      +1  BANK12  BANK13  BANK14  BANK15
+   491 ;;      Params:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   492 ;;      Locals:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   493 ;;      Temps:          0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   494 ;;      Totals:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   495 ;;Total ram usage:        0 bytes
+   496 ;; Hardware stack levels used:    1
+   497 ;; Hardware stack levels required when called:    3
+   498 ;; This function calls:
+   499 ;;		Nothing
+   500 ;; This function is called by:
+   501 ;;		_init
+   502 ;; This function uses a non-reentrant model
+   503 ;;
+   504                           
+   505                           	psect	text3
+   506  000620                     __ptext3:
+   507                           	callstack 0
+   508  000620                     _setTimerInit:
+   509                           	callstack 26
+   510  000620                     
+   511                           ;main.c: 114:     TMR0H = 0xF3;
+   512  000620  0EF3               	movlw	243
+   513  000622  6ED7               	movwf	215,c	;volatile
+   514                           
+   515                           ;main.c: 115:     TMR0L = 0xCB;
+   516  000624  0ECB               	movlw	203
+   517  000626  6ED6               	movwf	214,c	;volatile
+   518  000628  0012               	return		;funcret
+   519  00062A                     __end_of_setTimerInit:
+   520                           	callstack 0
+   521                           
+   522 ;; *************** function __init *****************
+   523 ;; Defined at:
+   524 ;;		line 104 in file "main.c"
+   525 ;; Parameters:    Size  Location     Type
+   526 ;;		None
+   527 ;; Auto vars:     Size  Location     Type
+   528 ;;		None
+   529 ;; Return value:  Size  Location     Type
+   530 ;;                  1    wreg      void 
+   531 ;; Registers used:
+   532 ;;		wreg, fsr2l, fsr2h, status,2, status,0, cstack
+   533 ;; Tracked objects:
+   534 ;;		On entry : 0/0
+   535 ;;		On exit  : 0/0
+   536 ;;		Unchanged: 0/0
+   537 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7   BANK8   BANK9  BANK10  BANK1
+      +1  BANK12  BANK13  BANK14  BANK15
+   538 ;;      Params:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   539 ;;      Locals:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   540 ;;      Temps:          0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   541 ;;      Totals:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   542 ;;Total ram usage:        0 bytes
+   543 ;; Hardware stack levels used:    1
+   544 ;; Hardware stack levels required when called:    5
+   545 ;; This function calls:
+   546 ;;		_handleDisplay
+   547 ;; This function is called by:
+   548 ;;		_init
+   549 ;; This function uses a non-reentrant model
+   550 ;;
+   551                           
+   552                           	psect	text4
+   553  0005DA                     __ptext4:
+   554                           	callstack 0
+   555  0005DA                     __init:
+   556                           	callstack 24
+   557  0005DA                     
+   558                           ;main.c: 105:     while(! initialized){
+   559  0005DA  EFF3  F002         	goto	l1102
+   560  0005DE                     l1098:
+   561                           
+   562                           ;main.c: 106:         LATD = 0x00;
+   563  0005DE  0E00               	movlw	0
+   564  0005E0  6E8C               	movwf	140,c	;volatile
+   565  0005E2                     
+   566                           ;main.c: 107:         handleDisplay();
+   567  0005E2  EC09  F000         	call	_handleDisplay	;wreg free
+   568  0005E6                     l1102:
+   569                           
+   570                           ;main.c: 105:     while(! initialized){
+   571  0005E6  5043               	movf	_initialized^0,w,c
+   572  0005E8  1044               	iorwf	(_initialized+1)^0,w,c
+   573  0005EA  B4D8               	btfsc	status,2,c
+   574  0005EC  EFFA  F002         	goto	u441
+   575  0005F0  EFFC  F002         	goto	u440
+   576  0005F4                     u441:
+   577  0005F4  EFEF  F002         	goto	l1098
+   578  0005F8                     u440:
+   579  0005F8  0012               	return		;funcret
+   580  0005FA                     __end_of__init:
+   581                           	callstack 0
+   582                           
+   583 ;; *************** function _handleDisplay *****************
+   584 ;; Defined at:
+   585 ;;		line 81 in file "main.c"
+   586 ;; Parameters:    Size  Location     Type
+   587 ;;		None
+   588 ;; Auto vars:     Size  Location     Type
+   589 ;;  digit0          2   36[COMRAM] int 
+   590 ;;  digit1          2   34[COMRAM] int 
+   591 ;;  digit2          2   32[COMRAM] int 
+   592 ;;  digit3          2   30[COMRAM] int 
+   593 ;; Return value:  Size  Location     Type
+   594 ;;                  1    wreg      void 
+   595 ;; Registers used:
+   596 ;;		wreg, fsr2l, fsr2h, status,2, status,0, cstack
+   597 ;; Tracked objects:
+   598 ;;		On entry : 0/0
+   599 ;;		On exit  : 0/0
+   600 ;;		Unchanged: 0/0
+   601 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7   BANK8   BANK9  BANK10  BANK1
+      +1  BANK12  BANK13  BANK14  BANK15
+   602 ;;      Params:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   603 ;;      Locals:         8       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   604 ;;      Temps:          2       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   605 ;;      Totals:        10       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   606 ;;Total ram usage:       10 bytes
+   607 ;; Hardware stack levels used:    1
+   608 ;; Hardware stack levels required when called:    4
+   609 ;; This function calls:
+   610 ;;		___aldiv
+   611 ;;		___almod
+   612 ;; This function is called by:
+   613 ;;		__init
+   614 ;;		_main
+   615 ;; This function uses a non-reentrant model
+   616 ;;
+   617                           
+   618                           	psect	text5
+   619  000012                     __ptext5:
+   620                           	callstack 0
+   621  000012                     _handleDisplay:
+   622                           	callstack 24
+   623  000012                     
+   624                           ;main.c: 82:     int digit3 = totalScore/1 % 10;
+   625  000012  C03D  F013         	movff	_totalScore,___almod@dividend
+   626  000016  C03E  F014         	movff	_totalScore+1,___almod@dividend+1
+   627  00001A  C03F  F015         	movff	_totalScore+2,___almod@dividend+2
+   628  00001E  C040  F016         	movff	_totalScore+3,___almod@dividend+3
+   629  000022  0E0A               	movlw	10
+   630  000024  6E17               	movwf	___almod@divisor^0,c
+   631  000026  0E00               	movlw	0
+   632  000028  6E18               	movwf	(___almod@divisor+1)^0,c
+   633  00002A  0E00               	movlw	0
+   634  00002C  6E19               	movwf	(___almod@divisor+2)^0,c
+   635  00002E  0E00               	movlw	0
+   636  000030  6E1A               	movwf	(___almod@divisor+3)^0,c
+   637  000032  EC72  F001         	call	___almod	;wreg free
+   638  000036  C013  F01F         	movff	?___almod,handleDisplay@digit3
+   639  00003A  C014  F020         	movff	?___almod+1,handleDisplay@digit3+1
+   640                           
+   641                           ;main.c: 83:     int digit2 = totalScore/10 % 10;
+   642  00003E  0E0A               	movlw	10
+   643  000040  6E09               	movwf	___aldiv@divisor^0,c
+   644  000042  0E00               	movlw	0
+   645  000044  6E0A               	movwf	(___aldiv@divisor+1)^0,c
+   646  000046  0E00               	movlw	0
+   647  000048  6E0B               	movwf	(___aldiv@divisor+2)^0,c
+   648  00004A  0E00               	movlw	0
+   649  00004C  6E0C               	movwf	(___aldiv@divisor+3)^0,c
+   650  00004E  C03D  F005         	movff	_totalScore,___aldiv@dividend
+   651  000052  C03E  F006         	movff	_totalScore+1,___aldiv@dividend+1
+   652  000056  C03F  F007         	movff	_totalScore+2,___aldiv@dividend+2
+   653  00005A  C040  F008         	movff	_totalScore+3,___aldiv@dividend+3
+   654  00005E  ECEC  F000         	call	___aldiv	;wreg free
+   655  000062  C005  F013         	movff	?___aldiv,___almod@dividend
+   656  000066  C006  F014         	movff	?___aldiv+1,___almod@dividend+1
+   657  00006A  C007  F015         	movff	?___aldiv+2,___almod@dividend+2
+   658  00006E  C008  F016         	movff	?___aldiv+3,___almod@dividend+3
+   659  000072  0E0A               	movlw	10
+   660  000074  6E17               	movwf	___almod@divisor^0,c
+   661  000076  0E00               	movlw	0
+   662  000078  6E18               	movwf	(___almod@divisor+1)^0,c
+   663  00007A  0E00               	movlw	0
+   664  00007C  6E19               	movwf	(___almod@divisor+2)^0,c
+   665  00007E  0E00               	movlw	0
+   666  000080  6E1A               	movwf	(___almod@divisor+3)^0,c
+   667  000082  EC72  F001         	call	___almod	;wreg free
+   668  000086  C013  F021         	movff	?___almod,handleDisplay@digit2
+   669  00008A  C014  F022         	movff	?___almod+1,handleDisplay@digit2+1
+   670                           
+   671                           ;main.c: 84:     int digit1 = totalScore/100 % 10;
+   672  00008E  0E64               	movlw	100
+   673  000090  6E09               	movwf	___aldiv@divisor^0,c
+   674  000092  0E00               	movlw	0
+   675  000094  6E0A               	movwf	(___aldiv@divisor+1)^0,c
+   676  000096  0E00               	movlw	0
+   677  000098  6E0B               	movwf	(___aldiv@divisor+2)^0,c
+   678  00009A  0E00               	movlw	0
+   679  00009C  6E0C               	movwf	(___aldiv@divisor+3)^0,c
+   680  00009E  C03D  F005         	movff	_totalScore,___aldiv@dividend
+   681  0000A2  C03E  F006         	movff	_totalScore+1,___aldiv@dividend+1
+   682  0000A6  C03F  F007         	movff	_totalScore+2,___aldiv@dividend+2
+   683  0000AA  C040  F008         	movff	_totalScore+3,___aldiv@dividend+3
+   684  0000AE  ECEC  F000         	call	___aldiv	;wreg free
+   685  0000B2  C005  F013         	movff	?___aldiv,___almod@dividend
+   686  0000B6  C006  F014         	movff	?___aldiv+1,___almod@dividend+1
+   687  0000BA  C007  F015         	movff	?___aldiv+2,___almod@dividend+2
+   688  0000BE  C008  F016         	movff	?___aldiv+3,___almod@dividend+3
+   689  0000C2  0E0A               	movlw	10
+   690  0000C4  6E17               	movwf	___almod@divisor^0,c
+   691  0000C6  0E00               	movlw	0
+   692  0000C8  6E18               	movwf	(___almod@divisor+1)^0,c
+   693  0000CA  0E00               	movlw	0
+   694  0000CC  6E19               	movwf	(___almod@divisor+2)^0,c
+   695  0000CE  0E00               	movlw	0
+   696  0000D0  6E1A               	movwf	(___almod@divisor+3)^0,c
+   697  0000D2  EC72  F001         	call	___almod	;wreg free
+   698  0000D6  C013  F023         	movff	?___almod,handleDisplay@digit1
+   699  0000DA  C014  F024         	movff	?___almod+1,handleDisplay@digit1+1
+   700                           
+   701                           ;main.c: 85:     int digit0 = totalScore/1000 % 10;
+   702  0000DE  0EE8               	movlw	232
+   703  0000E0  6E09               	movwf	___aldiv@divisor^0,c
+   704  0000E2  0E03               	movlw	3
+   705  0000E4  6E0A               	movwf	(___aldiv@divisor+1)^0,c
+   706  0000E6  0E00               	movlw	0
+   707  0000E8  6E0B               	movwf	(___aldiv@divisor+2)^0,c
+   708  0000EA  0E00               	movlw	0
+   709  0000EC  6E0C               	movwf	(___aldiv@divisor+3)^0,c
+   710  0000EE  C03D  F005         	movff	_totalScore,___aldiv@dividend
+   711  0000F2  C03E  F006         	movff	_totalScore+1,___aldiv@dividend+1
+   712  0000F6  C03F  F007         	movff	_totalScore+2,___aldiv@dividend+2
+   713  0000FA  C040  F008         	movff	_totalScore+3,___aldiv@dividend+3
+   714  0000FE  ECEC  F000         	call	___aldiv	;wreg free
+   715  000102  C005  F013         	movff	?___aldiv,___almod@dividend
+   716  000106  C006  F014         	movff	?___aldiv+1,___almod@dividend+1
+   717  00010A  C007  F015         	movff	?___aldiv+2,___almod@dividend+2
+   718  00010E  C008  F016         	movff	?___aldiv+3,___almod@dividend+3
+   719  000112  0E0A               	movlw	10
+   720  000114  6E17               	movwf	___almod@divisor^0,c
+   721  000116  0E00               	movlw	0
+   722  000118  6E18               	movwf	(___almod@divisor+1)^0,c
+   723  00011A  0E00               	movlw	0
+   724  00011C  6E19               	movwf	(___almod@divisor+2)^0,c
+   725  00011E  0E00               	movlw	0
+   726  000120  6E1A               	movwf	(___almod@divisor+3)^0,c
+   727  000122  EC72  F001         	call	___almod	;wreg free
+   728  000126  C013  F025         	movff	?___almod,handleDisplay@digit0
+   729  00012A  C014  F026         	movff	?___almod+1,handleDisplay@digit0+1
+   730  00012E                     
+   731                           ;main.c: 87:     displayIndex = (displayIndex+1)%4;
+   732  00012E  0E01               	movlw	1
+   733  000130  2441               	addwf	_displayIndex^0,w,c
+   734  000132  6E1D               	movwf	??_handleDisplay^0,c
+   735  000134  0E00               	movlw	0
+   736  000136  2042               	addwfc	(_displayIndex+1)^0,w,c
+   737  000138  6E1E               	movwf	(??_handleDisplay+1)^0,c
+   738  00013A  0E03               	movlw	3
+   739  00013C  141D               	andwf	??_handleDisplay^0,w,c
+   740  00013E  6E41               	movwf	_displayIndex^0,c
+   741  000140  6A42               	clrf	(_displayIndex+1)^0,c
+   742  000142                     
+   743                           ;main.c: 88:     if(displayIndex == 0){
+   744  000142  5041               	movf	_displayIndex^0,w,c
+   745  000144  1042               	iorwf	(_displayIndex+1)^0,w,c
+   746  000146  A4D8               	btfss	status,2,c
+   747  000148  EFA8  F000         	goto	u411
+   748  00014C  EFAA  F000         	goto	u410
+   749  000150                     u411:
+   750  000150  EFB6  F000         	goto	l1080
+   751  000154                     u410:
+   752  000154                     
+   753                           ;main.c: 89:         LATH = 0b0000001;
+   754  000154  0E01               	movlw	1
+   755  000156  6E90               	movwf	144,c	;volatile
+   756  000158                     
+   757                           ;main.c: 90:         LATJ = digits[digit0];
+   758  000158  0E27               	movlw	low _digits
+   759  00015A  2425               	addwf	handleDisplay@digit0^0,w,c
+   760  00015C  6ED9               	movwf	fsr2l,c
+   761  00015E  0E00               	movlw	high _digits
+   762  000160  2026               	addwfc	(handleDisplay@digit0+1)^0,w,c
+   763  000162  6EDA               	movwf	fsr2h,c
+   764  000164  50DF               	movf	indf2,w,c
+   765  000166  6E91               	movwf	145,c	;volatile
+   766                           
+   767                           ;main.c: 91:     }else if(displayIndex == 1){
+   768  000168  EFEB  F000         	goto	l51
+   769  00016C                     l1080:
+   770  00016C  0441               	decf	_displayIndex^0,w,c
+   771  00016E  1042               	iorwf	(_displayIndex+1)^0,w,c
+   772  000170  A4D8               	btfss	status,2,c
+   773  000172  EFBD  F000         	goto	u421
+   774  000176  EFBF  F000         	goto	u420
+   775  00017A                     u421:
+   776  00017A  EFCB  F000         	goto	l1086
+   777  00017E                     u420:
+   778  00017E                     
+   779                           ;main.c: 92:         LATH = 0b0000010;
+   780  00017E  0E02               	movlw	2
+   781  000180  6E90               	movwf	144,c	;volatile
+   782  000182                     
+   783                           ;main.c: 93:         LATJ = digits[digit1];
+   784  000182  0E27               	movlw	low _digits
+   785  000184  2423               	addwf	handleDisplay@digit1^0,w,c
+   786  000186  6ED9               	movwf	fsr2l,c
+   787  000188  0E00               	movlw	high _digits
+   788  00018A  2024               	addwfc	(handleDisplay@digit1+1)^0,w,c
+   789  00018C  6EDA               	movwf	fsr2h,c
+   790  00018E  50DF               	movf	indf2,w,c
+   791  000190  6E91               	movwf	145,c	;volatile
+   792                           
+   793                           ;main.c: 94:     }else if(displayIndex == 2){
+   794  000192  EFEB  F000         	goto	l51
+   795  000196                     l1086:
+   796  000196  0E02               	movlw	2
+   797  000198  1841               	xorwf	_displayIndex^0,w,c
+   798  00019A  1042               	iorwf	(_displayIndex+1)^0,w,c
+   799  00019C  A4D8               	btfss	status,2,c
+   800  00019E  EFD3  F000         	goto	u431
+   801  0001A2  EFD5  F000         	goto	u430
+   802  0001A6                     u431:
+   803  0001A6  EFE1  F000         	goto	l1092
+   804  0001AA                     u430:
+   805  0001AA                     
+   806                           ;main.c: 95:         LATH = 0b0000100;
+   807  0001AA  0E04               	movlw	4
+   808  0001AC  6E90               	movwf	144,c	;volatile
+   809  0001AE                     
+   810                           ;main.c: 96:         LATJ = digits[digit2];
+   811  0001AE  0E27               	movlw	low _digits
+   812  0001B0  2421               	addwf	handleDisplay@digit2^0,w,c
+   813  0001B2  6ED9               	movwf	fsr2l,c
+   814  0001B4  0E00               	movlw	high _digits
+   815  0001B6  2022               	addwfc	(handleDisplay@digit2+1)^0,w,c
+   816  0001B8  6EDA               	movwf	fsr2h,c
+   817  0001BA  50DF               	movf	indf2,w,c
+   818  0001BC  6E91               	movwf	145,c	;volatile
+   819                           
+   820                           ;main.c: 97:     }else{
+   821  0001BE  EFEB  F000         	goto	l51
+   822  0001C2                     l1092:
+   823                           
+   824                           ;main.c: 98:         LATH = 0b0001000;
+   825  0001C2  0E08               	movlw	8
+   826  0001C4  6E90               	movwf	144,c	;volatile
+   827  0001C6                     
+   828                           ;main.c: 99:         LATJ = digits[digit3];
+   829  0001C6  0E27               	movlw	low _digits
+   830  0001C8  241F               	addwf	handleDisplay@digit3^0,w,c
+   831  0001CA  6ED9               	movwf	fsr2l,c
+   832  0001CC  0E00               	movlw	high _digits
+   833  0001CE  2020               	addwfc	(handleDisplay@digit3+1)^0,w,c
+   834  0001D0  6EDA               	movwf	fsr2h,c
+   835  0001D2  50DF               	movf	indf2,w,c
+   836  0001D4  6E91               	movwf	145,c	;volatile
+   837  0001D6                     l51:
+   838  0001D6  0012               	return		;funcret
+   839  0001D8                     __end_of_handleDisplay:
+   840                           	callstack 0
+   841                           
+   842 ;; *************** function ___almod *****************
+   843 ;; Defined at:
+   844 ;;		line 7 in file "/opt/microchip/xc8/v2.30/pic/sources/c99/common/almod.c"
+   845 ;; Parameters:    Size  Location     Type
+   846 ;;  dividend        4   18[COMRAM] long 
+   847 ;;  divisor         4   22[COMRAM] long 
+   848 ;; Auto vars:     Size  Location     Type
+   849 ;;  sign            1   27[COMRAM] unsigned char 
+   850 ;;  counter         1   26[COMRAM] unsigned char 
+   851 ;; Return value:  Size  Location     Type
+   852 ;;                  4   18[COMRAM] long 
+   853 ;; Registers used:
+   854 ;;		wreg, status,2, status,0
+   855 ;; Tracked objects:
+   856 ;;		On entry : 0/0
+   857 ;;		On exit  : 0/0
+   858 ;;		Unchanged: 0/0
+   859 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7   BANK8   BANK9  BANK10  BANK1
+      +1  BANK12  BANK13  BANK14  BANK15
+   860 ;;      Params:         8       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   861 ;;      Locals:         2       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   862 ;;      Temps:          0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   863 ;;      Totals:        10       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   864 ;;Total ram usage:       10 bytes
+   865 ;; Hardware stack levels used:    1
+   866 ;; Hardware stack levels required when called:    3
+   867 ;; This function calls:
+   868 ;;		Nothing
+   869 ;; This function is called by:
+   870 ;;		_handleDisplay
+   871 ;; This function uses a non-reentrant model
+   872 ;;
+   873                           
+   874                           	psect	text6
+   875  0002E4                     __ptext6:
+   876                           	callstack 0
+   877  0002E4                     ___almod:
+   878                           	callstack 24
+   879  0002E4  0E00               	movlw	0
+   880  0002E6  6E1C               	movwf	___almod@sign^0,c
+   881  0002E8  BE16               	btfsc	(___almod@dividend+3)^0,7,c
+   882  0002EA  EF7B  F001         	goto	u350
+   883  0002EE  EF79  F001         	goto	u351
+   884  0002F2                     u351:
+   885  0002F2  EF85  F001         	goto	l1042
+   886  0002F6                     u350:
+   887  0002F6  1E16               	comf	(___almod@dividend+3)^0,f,c
+   888  0002F8  1E15               	comf	(___almod@dividend+2)^0,f,c
+   889  0002FA  1E14               	comf	(___almod@dividend+1)^0,f,c
+   890  0002FC  6C13               	negf	___almod@dividend^0,c
+   891  0002FE  0E00               	movlw	0
+   892  000300  2214               	addwfc	(___almod@dividend+1)^0,f,c
+   893  000302  2215               	addwfc	(___almod@dividend+2)^0,f,c
+   894  000304  2216               	addwfc	(___almod@dividend+3)^0,f,c
+   895  000306  0E01               	movlw	1
+   896  000308  6E1C               	movwf	___almod@sign^0,c
+   897  00030A                     l1042:
+   898  00030A  BE1A               	btfsc	(___almod@divisor+3)^0,7,c
+   899  00030C  EF8C  F001         	goto	u360
+   900  000310  EF8A  F001         	goto	u361
+   901  000314                     u361:
+   902  000314  EF94  F001         	goto	l1046
+   903  000318                     u360:
+   904  000318  1E1A               	comf	(___almod@divisor+3)^0,f,c
+   905  00031A  1E19               	comf	(___almod@divisor+2)^0,f,c
+   906  00031C  1E18               	comf	(___almod@divisor+1)^0,f,c
+   907  00031E  6C17               	negf	___almod@divisor^0,c
+   908  000320  0E00               	movlw	0
+   909  000322  2218               	addwfc	(___almod@divisor+1)^0,f,c
+   910  000324  2219               	addwfc	(___almod@divisor+2)^0,f,c
+   911  000326  221A               	addwfc	(___almod@divisor+3)^0,f,c
+   912  000328                     l1046:
+   913  000328  5017               	movf	___almod@divisor^0,w,c
+   914  00032A  1018               	iorwf	(___almod@divisor+1)^0,w,c
+   915  00032C  1019               	iorwf	(___almod@divisor+2)^0,w,c
+   916  00032E  101A               	iorwf	(___almod@divisor+3)^0,w,c
+   917  000330  B4D8               	btfsc	status,2,c
+   918  000332  EF9D  F001         	goto	u371
+   919  000336  EF9F  F001         	goto	u370
+   920  00033A                     u371:
+   921  00033A  EFCF  F001         	goto	l1062
+   922  00033E                     u370:
+   923  00033E  0E01               	movlw	1
+   924  000340  6E1B               	movwf	___almod@counter^0,c
+   925  000342  EFA9  F001         	goto	l1052
+   926  000346                     l1050:
+   927  000346  90D8               	bcf	status,0,c
+   928  000348  3617               	rlcf	___almod@divisor^0,f,c
+   929  00034A  3618               	rlcf	(___almod@divisor+1)^0,f,c
+   930  00034C  3619               	rlcf	(___almod@divisor+2)^0,f,c
+   931  00034E  361A               	rlcf	(___almod@divisor+3)^0,f,c
+   932  000350  2A1B               	incf	___almod@counter^0,f,c
+   933  000352                     l1052:
+   934  000352  AE1A               	btfss	(___almod@divisor+3)^0,7,c
+   935  000354  EFAE  F001         	goto	u381
+   936  000358  EFB0  F001         	goto	u380
+   937  00035C                     u381:
+   938  00035C  EFA3  F001         	goto	l1050
+   939  000360                     u380:
+   940  000360                     l1054:
+   941  000360  5017               	movf	___almod@divisor^0,w,c
+   942  000362  5C13               	subwf	___almod@dividend^0,w,c
+   943  000364  5018               	movf	(___almod@divisor+1)^0,w,c
+   944  000366  5814               	subwfb	(___almod@dividend+1)^0,w,c
+   945  000368  5019               	movf	(___almod@divisor+2)^0,w,c
+   946  00036A  5815               	subwfb	(___almod@dividend+2)^0,w,c
+   947  00036C  501A               	movf	(___almod@divisor+3)^0,w,c
+   948  00036E  5816               	subwfb	(___almod@dividend+3)^0,w,c
+   949  000370  A0D8               	btfss	status,0,c
+   950  000372  EFBD  F001         	goto	u391
+   951  000376  EFBF  F001         	goto	u390
+   952  00037A                     u391:
+   953  00037A  EFC7  F001         	goto	l1058
+   954  00037E                     u390:
+   955  00037E  5017               	movf	___almod@divisor^0,w,c
+   956  000380  5E13               	subwf	___almod@dividend^0,f,c
+   957  000382  5018               	movf	(___almod@divisor+1)^0,w,c
+   958  000384  5A14               	subwfb	(___almod@dividend+1)^0,f,c
+   959  000386  5019               	movf	(___almod@divisor+2)^0,w,c
+   960  000388  5A15               	subwfb	(___almod@dividend+2)^0,f,c
+   961  00038A  501A               	movf	(___almod@divisor+3)^0,w,c
+   962  00038C  5A16               	subwfb	(___almod@dividend+3)^0,f,c
+   963  00038E                     l1058:
+   964  00038E  90D8               	bcf	status,0,c
+   965  000390  321A               	rrcf	(___almod@divisor+3)^0,f,c
+   966  000392  3219               	rrcf	(___almod@divisor+2)^0,f,c
+   967  000394  3218               	rrcf	(___almod@divisor+1)^0,f,c
+   968  000396  3217               	rrcf	___almod@divisor^0,f,c
+   969  000398  2E1B               	decfsz	___almod@counter^0,f,c
+   970  00039A  EFB0  F001         	goto	l1054
+   971  00039E                     l1062:
+   972  00039E  501C               	movf	___almod@sign^0,w,c
+   973  0003A0  B4D8               	btfsc	status,2,c
+   974  0003A2  EFD5  F001         	goto	u401
+   975  0003A6  EFD7  F001         	goto	u400
+   976  0003AA                     u401:
+   977  0003AA  EFDF  F001         	goto	l1066
+   978  0003AE                     u400:
+   979  0003AE  1E16               	comf	(___almod@dividend+3)^0,f,c
+   980  0003B0  1E15               	comf	(___almod@dividend+2)^0,f,c
+   981  0003B2  1E14               	comf	(___almod@dividend+1)^0,f,c
+   982  0003B4  6C13               	negf	___almod@dividend^0,c
+   983  0003B6  0E00               	movlw	0
+   984  0003B8  2214               	addwfc	(___almod@dividend+1)^0,f,c
+   985  0003BA  2215               	addwfc	(___almod@dividend+2)^0,f,c
+   986  0003BC  2216               	addwfc	(___almod@dividend+3)^0,f,c
+   987  0003BE                     l1066:
+   988  0003BE  C013  F013         	movff	___almod@dividend,?___almod
+   989  0003C2  C014  F014         	movff	___almod@dividend+1,?___almod+1
+   990  0003C6  C015  F015         	movff	___almod@dividend+2,?___almod+2
+   991  0003CA  C016  F016         	movff	___almod@dividend+3,?___almod+3
+   992  0003CE  0012               	return		;funcret
+   993  0003D0                     __end_of___almod:
+   994                           	callstack 0
+   995                           
+   996 ;; *************** function ___aldiv *****************
+   997 ;; Defined at:
+   998 ;;		line 7 in file "/opt/microchip/xc8/v2.30/pic/sources/c99/common/aldiv.c"
+   999 ;; Parameters:    Size  Location     Type
+  1000 ;;  dividend        4    4[COMRAM] long 
+  1001 ;;  divisor         4    8[COMRAM] long 
+  1002 ;; Auto vars:     Size  Location     Type
+  1003 ;;  quotient        4   14[COMRAM] long 
+  1004 ;;  sign            1   13[COMRAM] unsigned char 
+  1005 ;;  counter         1   12[COMRAM] unsigned char 
+  1006 ;; Return value:  Size  Location     Type
+  1007 ;;                  4    4[COMRAM] long 
+  1008 ;; Registers used:
+  1009 ;;		wreg, status,2, status,0
+  1010 ;; Tracked objects:
+  1011 ;;		On entry : 0/0
+  1012 ;;		On exit  : 0/0
+  1013 ;;		Unchanged: 0/0
+  1014 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7   BANK8   BANK9  BANK10  BANK1
+      +1  BANK12  BANK13  BANK14  BANK15
+  1015 ;;      Params:         8       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1016 ;;      Locals:         6       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1017 ;;      Temps:          0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1018 ;;      Totals:        14       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1019 ;;Total ram usage:       14 bytes
+  1020 ;; Hardware stack levels used:    1
+  1021 ;; Hardware stack levels required when called:    3
+  1022 ;; This function calls:
+  1023 ;;		Nothing
+  1024 ;; This function is called by:
+  1025 ;;		_handleDisplay
+  1026 ;; This function uses a non-reentrant model
+  1027 ;;
+  1028                           
+  1029                           	psect	text7
+  1030  0001D8                     __ptext7:
+  1031                           	callstack 0
+  1032  0001D8                     ___aldiv:
+  1033                           	callstack 24
+  1034  0001D8  0E00               	movlw	0
+  1035  0001DA  6E0E               	movwf	___aldiv@sign^0,c
+  1036  0001DC  BE0C               	btfsc	(___aldiv@divisor+3)^0,7,c
+  1037  0001DE  EFF5  F000         	goto	u290
+  1038  0001E2  EFF3  F000         	goto	u291
+  1039  0001E6                     u291:
+  1040  0001E6  EFFF  F000         	goto	l998
+  1041  0001EA                     u290:
+  1042  0001EA  1E0C               	comf	(___aldiv@divisor+3)^0,f,c
+  1043  0001EC  1E0B               	comf	(___aldiv@divisor+2)^0,f,c
+  1044  0001EE  1E0A               	comf	(___aldiv@divisor+1)^0,f,c
+  1045  0001F0  6C09               	negf	___aldiv@divisor^0,c
+  1046  0001F2  0E00               	movlw	0
+  1047  0001F4  220A               	addwfc	(___aldiv@divisor+1)^0,f,c
+  1048  0001F6  220B               	addwfc	(___aldiv@divisor+2)^0,f,c
+  1049  0001F8  220C               	addwfc	(___aldiv@divisor+3)^0,f,c
+  1050  0001FA  0E01               	movlw	1
+  1051  0001FC  6E0E               	movwf	___aldiv@sign^0,c
+  1052  0001FE                     l998:
+  1053  0001FE  BE08               	btfsc	(___aldiv@dividend+3)^0,7,c
+  1054  000200  EF06  F001         	goto	u300
+  1055  000204  EF04  F001         	goto	u301
+  1056  000208                     u301:
+  1057  000208  EF10  F001         	goto	l1004
+  1058  00020C                     u300:
+  1059  00020C  1E08               	comf	(___aldiv@dividend+3)^0,f,c
+  1060  00020E  1E07               	comf	(___aldiv@dividend+2)^0,f,c
+  1061  000210  1E06               	comf	(___aldiv@dividend+1)^0,f,c
+  1062  000212  6C05               	negf	___aldiv@dividend^0,c
+  1063  000214  0E00               	movlw	0
+  1064  000216  2206               	addwfc	(___aldiv@dividend+1)^0,f,c
+  1065  000218  2207               	addwfc	(___aldiv@dividend+2)^0,f,c
+  1066  00021A  2208               	addwfc	(___aldiv@dividend+3)^0,f,c
+  1067  00021C  0E01               	movlw	1
+  1068  00021E  1A0E               	xorwf	___aldiv@sign^0,f,c
+  1069  000220                     l1004:
+  1070  000220  0E00               	movlw	0
+  1071  000222  6E0F               	movwf	___aldiv@quotient^0,c
+  1072  000224  0E00               	movlw	0
+  1073  000226  6E10               	movwf	(___aldiv@quotient+1)^0,c
+  1074  000228  0E00               	movlw	0
+  1075  00022A  6E11               	movwf	(___aldiv@quotient+2)^0,c
+  1076  00022C  0E00               	movlw	0
+  1077  00022E  6E12               	movwf	(___aldiv@quotient+3)^0,c
+  1078  000230  5009               	movf	___aldiv@divisor^0,w,c
+  1079  000232  100A               	iorwf	(___aldiv@divisor+1)^0,w,c
+  1080  000234  100B               	iorwf	(___aldiv@divisor+2)^0,w,c
+  1081  000236  100C               	iorwf	(___aldiv@divisor+3)^0,w,c
+  1082  000238  B4D8               	btfsc	status,2,c
+  1083  00023A  EF21  F001         	goto	u311
+  1084  00023E  EF23  F001         	goto	u310
+  1085  000242                     u311:
+  1086  000242  EF59  F001         	goto	l1026
+  1087  000246                     u310:
+  1088  000246  0E01               	movlw	1
+  1089  000248  6E0D               	movwf	___aldiv@counter^0,c
+  1090  00024A  EF2D  F001         	goto	l1012
+  1091  00024E                     l1010:
+  1092  00024E  90D8               	bcf	status,0,c
+  1093  000250  3609               	rlcf	___aldiv@divisor^0,f,c
+  1094  000252  360A               	rlcf	(___aldiv@divisor+1)^0,f,c
+  1095  000254  360B               	rlcf	(___aldiv@divisor+2)^0,f,c
+  1096  000256  360C               	rlcf	(___aldiv@divisor+3)^0,f,c
+  1097  000258  2A0D               	incf	___aldiv@counter^0,f,c
+  1098  00025A                     l1012:
+  1099  00025A  AE0C               	btfss	(___aldiv@divisor+3)^0,7,c
+  1100  00025C  EF32  F001         	goto	u321
+  1101  000260  EF34  F001         	goto	u320
+  1102  000264                     u321:
+  1103  000264  EF27  F001         	goto	l1010
+  1104  000268                     u320:
+  1105  000268                     l1014:
+  1106  000268  90D8               	bcf	status,0,c
+  1107  00026A  360F               	rlcf	___aldiv@quotient^0,f,c
+  1108  00026C  3610               	rlcf	(___aldiv@quotient+1)^0,f,c
+  1109  00026E  3611               	rlcf	(___aldiv@quotient+2)^0,f,c
+  1110  000270  3612               	rlcf	(___aldiv@quotient+3)^0,f,c
+  1111  000272  5009               	movf	___aldiv@divisor^0,w,c
+  1112  000274  5C05               	subwf	___aldiv@dividend^0,w,c
+  1113  000276  500A               	movf	(___aldiv@divisor+1)^0,w,c
+  1114  000278  5806               	subwfb	(___aldiv@dividend+1)^0,w,c
+  1115  00027A  500B               	movf	(___aldiv@divisor+2)^0,w,c
+  1116  00027C  5807               	subwfb	(___aldiv@dividend+2)^0,w,c
+  1117  00027E  500C               	movf	(___aldiv@divisor+3)^0,w,c
+  1118  000280  5808               	subwfb	(___aldiv@dividend+3)^0,w,c
+  1119  000282  A0D8               	btfss	status,0,c
+  1120  000284  EF46  F001         	goto	u331
+  1121  000288  EF48  F001         	goto	u330
+  1122  00028C                     u331:
+  1123  00028C  EF51  F001         	goto	l1022
+  1124  000290                     u330:
+  1125  000290  5009               	movf	___aldiv@divisor^0,w,c
+  1126  000292  5E05               	subwf	___aldiv@dividend^0,f,c
+  1127  000294  500A               	movf	(___aldiv@divisor+1)^0,w,c
+  1128  000296  5A06               	subwfb	(___aldiv@dividend+1)^0,f,c
+  1129  000298  500B               	movf	(___aldiv@divisor+2)^0,w,c
+  1130  00029A  5A07               	subwfb	(___aldiv@dividend+2)^0,f,c
+  1131  00029C  500C               	movf	(___aldiv@divisor+3)^0,w,c
+  1132  00029E  5A08               	subwfb	(___aldiv@dividend+3)^0,f,c
+  1133  0002A0  800F               	bsf	___aldiv@quotient^0,0,c
+  1134  0002A2                     l1022:
+  1135  0002A2  90D8               	bcf	status,0,c
+  1136  0002A4  320C               	rrcf	(___aldiv@divisor+3)^0,f,c
+  1137  0002A6  320B               	rrcf	(___aldiv@divisor+2)^0,f,c
+  1138  0002A8  320A               	rrcf	(___aldiv@divisor+1)^0,f,c
+  1139  0002AA  3209               	rrcf	___aldiv@divisor^0,f,c
+  1140  0002AC  2E0D               	decfsz	___aldiv@counter^0,f,c
+  1141  0002AE  EF34  F001         	goto	l1014
+  1142  0002B2                     l1026:
+  1143  0002B2  500E               	movf	___aldiv@sign^0,w,c
+  1144  0002B4  B4D8               	btfsc	status,2,c
+  1145  0002B6  EF5F  F001         	goto	u341
+  1146  0002BA  EF61  F001         	goto	u340
+  1147  0002BE                     u341:
+  1148  0002BE  EF69  F001         	goto	l1030
+  1149  0002C2                     u340:
+  1150  0002C2  1E12               	comf	(___aldiv@quotient+3)^0,f,c
+  1151  0002C4  1E11               	comf	(___aldiv@quotient+2)^0,f,c
+  1152  0002C6  1E10               	comf	(___aldiv@quotient+1)^0,f,c
+  1153  0002C8  6C0F               	negf	___aldiv@quotient^0,c
+  1154  0002CA  0E00               	movlw	0
+  1155  0002CC  2210               	addwfc	(___aldiv@quotient+1)^0,f,c
+  1156  0002CE  2211               	addwfc	(___aldiv@quotient+2)^0,f,c
+  1157  0002D0  2212               	addwfc	(___aldiv@quotient+3)^0,f,c
+  1158  0002D2                     l1030:
+  1159  0002D2  C00F  F005         	movff	___aldiv@quotient,?___aldiv
+  1160  0002D6  C010  F006         	movff	___aldiv@quotient+1,?___aldiv+1
+  1161  0002DA  C011  F007         	movff	___aldiv@quotient+2,?___aldiv+2
+  1162  0002DE  C012  F008         	movff	___aldiv@quotient+3,?___aldiv+3
+  1163  0002E2  0012               	return		;funcret
+  1164  0002E4                     __end_of___aldiv:
+  1165                           	callstack 0
+  1166                           
+  1167 ;; *************** function _HandleInterrupt *****************
+  1168 ;; Defined at:
+  1169 ;;		line 214 in file "main.c"
+  1170 ;; Parameters:    Size  Location     Type
+  1171 ;;		None
+  1172 ;; Auto vars:     Size  Location     Type
+  1173 ;;		None
+  1174 ;; Return value:  Size  Location     Type
+  1175 ;;                  1    wreg      void 
+  1176 ;; Registers used:
+  1177 ;;		wreg, status,2, status,0, cstack
+  1178 ;; Tracked objects:
+  1179 ;;		On entry : 0/0
+  1180 ;;		On exit  : 0/0
+  1181 ;;		Unchanged: 0/0
+  1182 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7   BANK8   BANK9  BANK10  BANK1
+      +1  BANK12  BANK13  BANK14  BANK15
+  1183 ;;      Params:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1184 ;;      Locals:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1185 ;;      Temps:          0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1186 ;;      Totals:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1187 ;;Total ram usage:        0 bytes
+  1188 ;; Hardware stack levels used:    1
+  1189 ;; Hardware stack levels required when called:    2
+  1190 ;; This function calls:
+  1191 ;;		_HandleInterruptInt0
+  1192 ;;		_HandleInteruptTimer
+  1193 ;;		i2_setTimerInit
+  1194 ;; This function is called by:
+  1195 ;;		Interrupt level 2
+  1196 ;; This function uses a non-reentrant model
+  1197 ;;
+  1198                           
+  1199                           	psect	intcode
+  1200  000008                     __pintcode:
+  1201                           	callstack 0
+  1202  000008                     _HandleInterrupt:
+  1203                           	callstack 24
+  1204                           
+  1205                           ;incstack = 0
+  1206  000008  8245               	bsf	int$flags,1,c	;set compiler interrupt flag (level 2)
+  1207  00000A  ED76  F002         	call	int_func,f	;refresh shadow registers
+  1208                           
+  1209                           	psect	intcode_body
+  1210  0004EC                     __pintcode_body:
+  1211                           	callstack 24
+  1212  0004EC                     int_func:
+  1213                           	callstack 24
+  1214  0004EC  0006               	pop		; remove dummy address from shadow register refresh
+  1215  0004EE                     
+  1216                           ;main.c: 216:     if(INTCONbits.TMR0IF){
+  1217  0004EE  A4F2               	btfss	242,2,c	;volatile
+  1218  0004F0  EF7C  F002         	goto	i2u26_41
+  1219  0004F4  EF7E  F002         	goto	i2u26_40
+  1220  0004F8                     i2u26_41:
+  1221  0004F8  EF83  F002         	goto	i2l980
+  1222  0004FC                     i2u26_40:
+  1223  0004FC                     
+  1224                           ;main.c: 217:         INTCONbits.TMR0IF = 0 ;
+  1225  0004FC  94F2               	bcf	242,2,c	;volatile
+  1226  0004FE                     
+  1227                           ;main.c: 219:         HandleInteruptTimer();
+  1228  0004FE  EC98  F002         	call	_HandleInteruptTimer	;wreg free
+  1229  000502                     
+  1230                           ;main.c: 221:         setTimerInit();
+  1231  000502  EC15  F003         	call	i2_setTimerInit	;wreg free
+  1232  000506                     i2l980:
+  1233                           
+  1234                           ;main.c: 223:     if (initialized){
+  1235  000506  5043               	movf	_initialized^0,w,c
+  1236  000508  1044               	iorwf	(_initialized+1)^0,w,c
+  1237  00050A  B4D8               	btfsc	status,2,c
+  1238  00050C  EF8A  F002         	goto	i2u27_41
+  1239  000510  EF8C  F002         	goto	i2u27_40
+  1240  000514                     i2u27_41:
+  1241  000514  EF96  F002         	goto	i2l94
+  1242  000518                     i2u27_40:
+  1243  000518                     
+  1244                           ;main.c: 224:         if(INTCONbits.INT0IF){
+  1245  000518  A2F2               	btfss	242,1,c	;volatile
+  1246  00051A  EF91  F002         	goto	i2u28_41
+  1247  00051E  EF93  F002         	goto	i2u28_40
+  1248  000522                     i2u28_41:
+  1249  000522  EF96  F002         	goto	i2l94
+  1250  000526                     i2u28_40:
+  1251  000526                     
+  1252                           ;main.c: 225:             INTCONbits.INT0IF = 0;
+  1253  000526  92F2               	bcf	242,1,c	;volatile
+  1254  000528                     
+  1255                           ;main.c: 226:             HandleInterruptInt0();
+  1256  000528  ECE8  F001         	call	_HandleInterruptInt0	;wreg free
+  1257  00052C                     i2l94:
+  1258  00052C  9245               	bcf	int$flags,1,c	;clear compiler interrupt flag (level 2)
+  1259  00052E  0011               	retfie		f
+  1260  000530                     __end_of_HandleInterrupt:
+  1261                           	callstack 0
+  1262                           
+  1263 ;; *************** function i2_setTimerInit *****************
+  1264 ;; Defined at:
+  1265 ;;		line 113 in file "main.c"
+  1266 ;; Parameters:    Size  Location     Type
+  1267 ;;		None
+  1268 ;; Auto vars:     Size  Location     Type
+  1269 ;;		None
+  1270 ;; Return value:  Size  Location     Type
+  1271 ;;                  1    wreg      void 
+  1272 ;; Registers used:
+  1273 ;;		wreg, status,2
+  1274 ;; Tracked objects:
+  1275 ;;		On entry : 0/0
+  1276 ;;		On exit  : 0/0
+  1277 ;;		Unchanged: 0/0
+  1278 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7   BANK8   BANK9  BANK10  BANK1
+      +1  BANK12  BANK13  BANK14  BANK15
+  1279 ;;      Params:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1280 ;;      Locals:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1281 ;;      Temps:          0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1282 ;;      Totals:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1283 ;;Total ram usage:        0 bytes
+  1284 ;; Hardware stack levels used:    1
+  1285 ;; This function calls:
+  1286 ;;		Nothing
+  1287 ;; This function is called by:
+  1288 ;;		_HandleInterrupt
+  1289 ;; This function uses a non-reentrant model
+  1290 ;;
+  1291                           
+  1292                           	psect	text9
+  1293  00062A                     __ptext9:
+  1294                           	callstack 0
+  1295  00062A                     i2_setTimerInit:
+  1296                           	callstack 25
+  1297  00062A                     
+  1298                           ;main.c: 114:     TMR0H = 0xF3;
+  1299  00062A  0EF3               	movlw	243
+  1300  00062C  6ED7               	movwf	215,c	;volatile
+  1301                           
+  1302                           ;main.c: 115:     TMR0L = 0xCB;
+  1303  00062E  0ECB               	movlw	203
+  1304  000630  6ED6               	movwf	214,c	;volatile
+  1305  000632  0012               	return		;funcret
+  1306  000634                     __end_ofi2_setTimerInit:
+  1307                           	callstack 0
+  1308                           
+  1309 ;; *************** function _HandleInteruptTimer *****************
+  1310 ;; Defined at:
+  1311 ;;		line 183 in file "main.c"
+  1312 ;; Parameters:    Size  Location     Type
+  1313 ;;		None
+  1314 ;; Auto vars:     Size  Location     Type
+  1315 ;;		None
+  1316 ;; Return value:  Size  Location     Type
+  1317 ;;                  1    wreg      void 
+  1318 ;; Registers used:
+  1319 ;;		wreg, status,2, status,0, cstack
+  1320 ;; Tracked objects:
+  1321 ;;		On entry : 0/0
+  1322 ;;		On exit  : 0/0
+  1323 ;;		Unchanged: 0/0
+  1324 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7   BANK8   BANK9  BANK10  BANK1
+      +1  BANK12  BANK13  BANK14  BANK15
+  1325 ;;      Params:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1326 ;;      Locals:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1327 ;;      Temps:          0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1328 ;;      Totals:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1329 ;;Total ram usage:        0 bytes
+  1330 ;; Hardware stack levels used:    1
+  1331 ;; Hardware stack levels required when called:    1
+  1332 ;; This function calls:
+  1333 ;;		_HandleInteruptNormalTimer
+  1334 ;; This function is called by:
+  1335 ;;		_HandleInterrupt
+  1336 ;; This function uses a non-reentrant model
+  1337 ;;
+  1338                           
+  1339                           	psect	text10
+  1340  000530                     __ptext10:
+  1341                           	callstack 0
+  1342  000530                     _HandleInteruptTimer:
+  1343                           	callstack 24
+  1344  000530                     
+  1345                           ;main.c: 186:     if(initialized){
+  1346  000530  5043               	movf	_initialized^0,w,c
+  1347  000532  1044               	iorwf	(_initialized+1)^0,w,c
+  1348  000534  B4D8               	btfsc	status,2,c
+  1349  000536  EF9F  F002         	goto	i2u21_41
+  1350  00053A  EFA1  F002         	goto	i2u21_40
+  1351  00053E                     i2u21_41:
+  1352  00053E  EFA5  F002         	goto	i2l950
+  1353  000542                     i2u21_40:
+  1354  000542                     
+  1355                           ;main.c: 187:         HandleInteruptNormalTimer();
+  1356  000542  EC30  F002         	call	_HandleInteruptNormalTimer	;wreg free
+  1357                           
+  1358                           ;main.c: 188:     }else{
+  1359  000546  EFB5  F002         	goto	i2l79
+  1360  00054A                     i2l950:
+  1361                           
+  1362                           ;main.c: 189:         initializationCounter -= 1;
+  1363  00054A  0631               	decf	_initializationCounter^0,f,c
+  1364  00054C  A0D8               	btfss	status,0,c
+  1365  00054E  0632               	decf	(_initializationCounter+1)^0,f,c
+  1366  000550                     
+  1367                           ;main.c: 190:         if(!initializationCounter){
+  1368  000550  5031               	movf	_initializationCounter^0,w,c
+  1369  000552  1032               	iorwf	(_initializationCounter+1)^0,w,c
+  1370  000554  A4D8               	btfss	status,2,c
+  1371  000556  EFAF  F002         	goto	i2u22_41
+  1372  00055A  EFB1  F002         	goto	i2u22_40
+  1373  00055E                     i2u22_41:
+  1374  00055E  EFB5  F002         	goto	i2l79
+  1375  000562                     i2u22_40:
+  1376  000562                     
+  1377                           ;main.c: 191:             initialized = 1;
+  1378  000562  0E00               	movlw	0
+  1379  000564  6E44               	movwf	(_initialized+1)^0,c
+  1380  000566  0E01               	movlw	1
+  1381  000568  6E43               	movwf	_initialized^0,c
+  1382  00056A                     i2l79:
+  1383  00056A  0012               	return		;funcret
+  1384  00056C                     __end_of_HandleInteruptTimer:
+  1385                           	callstack 0
+  1386                           
+  1387 ;; *************** function _HandleInteruptNormalTimer *****************
+  1388 ;; Defined at:
+  1389 ;;		line 157 in file "main.c"
+  1390 ;; Parameters:    Size  Location     Type
+  1391 ;;		None
+  1392 ;; Auto vars:     Size  Location     Type
+  1393 ;;		None
+  1394 ;; Return value:  Size  Location     Type
+  1395 ;;                  1    wreg      void 
+  1396 ;; Registers used:
+  1397 ;;		wreg, status,2, status,0
+  1398 ;; Tracked objects:
+  1399 ;;		On entry : 0/0
+  1400 ;;		On exit  : 0/0
+  1401 ;;		Unchanged: 0/0
+  1402 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7   BANK8   BANK9  BANK10  BANK1
+      +1  BANK12  BANK13  BANK14  BANK15
+  1403 ;;      Params:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1404 ;;      Locals:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1405 ;;      Temps:          2       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1406 ;;      Totals:         2       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1407 ;;Total ram usage:        2 bytes
+  1408 ;; Hardware stack levels used:    1
+  1409 ;; This function calls:
+  1410 ;;		Nothing
+  1411 ;; This function is called by:
+  1412 ;;		_HandleInteruptTimer
+  1413 ;; This function uses a non-reentrant model
+  1414 ;;
+  1415                           
+  1416                           	psect	text11
+  1417  000460                     __ptext11:
+  1418                           	callstack 0
+  1419  000460                     _HandleInteruptNormalTimer:
+  1420                           	callstack 24
+  1421  000460                     
+  1422                           ;main.c: 159:         score_decrease_countdown -=1 ;
+  1423  000460  0637               	decf	_score_decrease_countdown^0,f,c
+  1424  000462  A0D8               	btfss	status,0,c
+  1425  000464  0638               	decf	(_score_decrease_countdown+1)^0,f,c
+  1426                           
+  1427                           ;main.c: 160:         gravity_countdown -=1 ;
+  1428  000466  0635               	decf	_gravity_countdown^0,f,c
+  1429  000468  A0D8               	btfss	status,0,c
+  1430  00046A  0636               	decf	(_gravity_countdown+1)^0,f,c
+  1431                           
+  1432                           ;main.c: 161:         blink_countdown -=1 ;
+  1433  00046C  0633               	decf	_blink_countdown^0,f,c
+  1434  00046E  A0D8               	btfss	status,0,c
+  1435  000470  0634               	decf	(_blink_countdown+1)^0,f,c
+  1436  000472                     
+  1437                           ;main.c: 163:         if(!score_decrease_countdown){
+  1438  000472  5037               	movf	_score_decrease_countdown^0,w,c
+  1439  000474  1038               	iorwf	(_score_decrease_countdown+1)^0,w,c
+  1440  000476  A4D8               	btfss	status,2,c
+  1441  000478  EF40  F002         	goto	i2u17_41
+  1442  00047C  EF42  F002         	goto	i2u17_40
+  1443  000480                     i2u17_41:
+  1444  000480  EF46  F002         	goto	i2l902
+  1445  000484                     i2u17_40:
+  1446  000484                     
+  1447                           ;main.c: 164:             score_decrease_countdown = 200;
+  1448  000484  0E00               	movlw	0
+  1449  000486  6E38               	movwf	(_score_decrease_countdown+1)^0,c
+  1450  000488  0EC8               	movlw	200
+  1451  00048A  6E37               	movwf	_score_decrease_countdown^0,c
+  1452  00048C                     i2l902:
+  1453                           
+  1454                           ;main.c: 168:         if(!gravity_countdown){
+  1455  00048C  5035               	movf	_gravity_countdown^0,w,c
+  1456  00048E  1036               	iorwf	(_gravity_countdown+1)^0,w,c
+  1457  000490  A4D8               	btfss	status,2,c
+  1458  000492  EF4D  F002         	goto	i2u18_41
+  1459  000496  EF4F  F002         	goto	i2u18_40
+  1460  00049A                     i2u18_41:
+  1461  00049A  EF65  F002         	goto	i2l70
+  1462  00049E                     i2u18_40:
+  1463  00049E                     
+  1464                           ;main.c: 169:             gravity_countdown = 70;
+  1465  00049E  0E00               	movlw	0
+  1466  0004A0  6E36               	movwf	(_gravity_countdown+1)^0,c
+  1467  0004A2  0E46               	movlw	70
+  1468  0004A4  6E35               	movwf	_gravity_countdown^0,c
+  1469  0004A6                     
+  1470                           ;main.c: 170:             if(!(LATD & 0b10000000)){
+  1471  0004A6  BE8C               	btfsc	140,7,c	;volatile
+  1472  0004A8  EF58  F002         	goto	i2u19_41
+  1473  0004AC  EF5A  F002         	goto	i2u19_40
+  1474  0004B0                     i2u19_41:
+  1475  0004B0  EF65  F002         	goto	i2l70
+  1476  0004B4                     i2u19_40:
+  1477  0004B4                     
+  1478                           ;main.c: 171:                 LATD = (LATD & 0b00000001) | ((LATD & 0b11111110)<<1);
+  1479  0004B4  CF8C F001          	movff	3980,??_HandleInteruptNormalTimer	;volatile
+  1480  0004B8  0EFE               	movlw	254
+  1481  0004BA  1601               	andwf	??_HandleInteruptNormalTimer^0,f,c
+  1482  0004BC  90D8               	bcf	status,0,c
+  1483  0004BE  3401               	rlcf	??_HandleInteruptNormalTimer^0,w,c
+  1484  0004C0  6E02               	movwf	(??_HandleInteruptNormalTimer+1)^0,c
+  1485  0004C2  508C               	movf	140,w,c	;volatile
+  1486  0004C4  0B01               	andlw	1
+  1487  0004C6  1002               	iorwf	(??_HandleInteruptNormalTimer+1)^0,w,c
+  1488  0004C8  6E8C               	movwf	140,c	;volatile
+  1489  0004CA                     i2l70:
+  1490                           
+  1491                           ;main.c: 175:         if(!blink_countdown){
+  1492  0004CA  5033               	movf	_blink_countdown^0,w,c
+  1493  0004CC  1034               	iorwf	(_blink_countdown+1)^0,w,c
+  1494  0004CE  A4D8               	btfss	status,2,c
+  1495  0004D0  EF6C  F002         	goto	i2u20_41
+  1496  0004D4  EF6E  F002         	goto	i2u20_40
+  1497  0004D8                     i2u20_41:
+  1498  0004D8  EF75  F002         	goto	i2l73
+  1499  0004DC                     i2u20_40:
+  1500  0004DC                     
+  1501                           ;main.c: 176:             blink_countdown = 100;
+  1502  0004DC  0E00               	movlw	0
+  1503  0004DE  6E34               	movwf	(_blink_countdown+1)^0,c
+  1504  0004E0  0E64               	movlw	100
+  1505  0004E2  6E33               	movwf	_blink_countdown^0,c
+  1506  0004E4                     
+  1507                           ;main.c: 177:             LATD = LATD ^ (0b00000001);
+  1508  0004E4  508C               	movf	140,w,c	;volatile
+  1509  0004E6  0A01               	xorlw	1
+  1510  0004E8  6E8C               	movwf	140,c	;volatile
+  1511  0004EA                     i2l73:
+  1512  0004EA  0012               	return		;funcret
+  1513  0004EC                     __end_of_HandleInteruptNormalTimer:
+  1514                           	callstack 0
+  1515                           
+  1516 ;; *************** function _HandleInterruptInt0 *****************
+  1517 ;; Defined at:
+  1518 ;;		line 197 in file "main.c"
+  1519 ;; Parameters:    Size  Location     Type
+  1520 ;;		None
+  1521 ;; Auto vars:     Size  Location     Type
+  1522 ;;		None
+  1523 ;; Return value:  Size  Location     Type
+  1524 ;;                  1    wreg      void 
+  1525 ;; Registers used:
+  1526 ;;		wreg, status,2, status,0
+  1527 ;; Tracked objects:
+  1528 ;;		On entry : 0/0
+  1529 ;;		On exit  : 0/0
+  1530 ;;		Unchanged: 0/0
+  1531 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7   BANK8   BANK9  BANK10  BANK1
+      +1  BANK12  BANK13  BANK14  BANK15
+  1532 ;;      Params:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1533 ;;      Locals:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1534 ;;      Temps:          4       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1535 ;;      Totals:         4       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1536 ;;Total ram usage:        4 bytes
+  1537 ;; Hardware stack levels used:    1
+  1538 ;; This function calls:
+  1539 ;;		Nothing
+  1540 ;; This function is called by:
+  1541 ;;		_HandleInterrupt
+  1542 ;; This function uses a non-reentrant model
+  1543 ;;
+  1544                           
+  1545                           	psect	text12
+  1546  0003D0                     __ptext12:
+  1547                           	callstack 0
+  1548  0003D0                     _HandleInterruptInt0:
+  1549                           	callstack 25
+  1550  0003D0                     
+  1551                           ;main.c: 198:         if(LATD & 0b00000010){
+  1552  0003D0  A28C               	btfss	140,1,c	;volatile
+  1553  0003D2  EFED  F001         	goto	i2u23_41
+  1554  0003D6  EFEF  F001         	goto	i2u23_40
+  1555  0003DA                     i2u23_41:
+  1556  0003DA  EF25  F002         	goto	i2l968
+  1557  0003DE                     i2u23_40:
+  1558  0003DE                     
+  1559                           ;main.c: 200:             if(size == 5){
+  1560  0003DE  0E05               	movlw	5
+  1561  0003E0  1839               	xorwf	_size^0,w,c
+  1562  0003E2  103A               	iorwf	(_size+1)^0,w,c
+  1563  0003E4  A4D8               	btfss	status,2,c
+  1564  0003E6  EFF7  F001         	goto	i2u24_41
+  1565  0003EA  EFF9  F001         	goto	i2u24_40
+  1566  0003EE                     i2u24_41:
+  1567  0003EE  EFFF  F001         	goto	i2l962
+  1568  0003F2                     i2u24_40:
+  1569  0003F2                     
+  1570                           ;main.c: 201:                 size = 1;
+  1571  0003F2  0E00               	movlw	0
+  1572  0003F4  6E3A               	movwf	(_size+1)^0,c
+  1573  0003F6  0E01               	movlw	1
+  1574  0003F8  6E39               	movwf	_size^0,c
+  1575                           
+  1576                           ;main.c: 202:             }else{
+  1577  0003FA  EF01  F002         	goto	i2l964
+  1578  0003FE                     i2l962:
+  1579                           
+  1580                           ;main.c: 203:                 size += 1;
+  1581  0003FE  4A39               	infsnz	_size^0,f,c
+  1582  000400  2A3A               	incf	(_size+1)^0,f,c
+  1583  000402                     i2l964:
+  1584                           
+  1585                           ;main.c: 205:             totalScore += score ;
+  1586  000402  C03B  F001         	movff	_score,??_HandleInterruptInt0
+  1587  000406  C03C  F002         	movff	_score+1,??_HandleInterruptInt0+1
+  1588  00040A  0E00               	movlw	0
+  1589  00040C  BE02               	btfsc	(??_HandleInterruptInt0+1)^0,7,c
+  1590  00040E  0EFF               	movlw	255
+  1591  000410  6E03               	movwf	(??_HandleInterruptInt0+2)^0,c
+  1592  000412  6E04               	movwf	(??_HandleInterruptInt0+3)^0,c
+  1593  000414  5001               	movf	??_HandleInterruptInt0^0,w,c
+  1594  000416  263D               	addwf	_totalScore^0,f,c
+  1595  000418  5002               	movf	(??_HandleInterruptInt0+1)^0,w,c
+  1596  00041A  223E               	addwfc	(_totalScore+1)^0,f,c
+  1597  00041C  5003               	movf	(??_HandleInterruptInt0+2)^0,w,c
+  1598  00041E  223F               	addwfc	(_totalScore+2)^0,f,c
+  1599  000420  5004               	movf	(??_HandleInterruptInt0+3)^0,w,c
+  1600  000422  2240               	addwfc	(_totalScore+3)^0,f,c
+  1601  000424                     
+  1602                           ;main.c: 206:             LATD = (LATD & 0b00000001) | (0xff<<(8-size));
+  1603  000424  5039               	movf	_size^0,w,c
+  1604  000426  0808               	sublw	8
+  1605  000428  6E01               	movwf	??_HandleInterruptInt0^0,c
+  1606  00042A  0EFF               	movlw	255
+  1607  00042C  6E02               	movwf	(??_HandleInterruptInt0+1)^0,c
+  1608  00042E  2A01               	incf	??_HandleInterruptInt0^0,f,c
+  1609  000430  EF1C  F002         	goto	i2u25_44
+  1610  000434                     i2u25_45:
+  1611  000434  90D8               	bcf	status,0,c
+  1612  000436  3602               	rlcf	(??_HandleInterruptInt0+1)^0,f,c
+  1613  000438                     i2u25_44:
+  1614  000438  2E01               	decfsz	??_HandleInterruptInt0^0,f,c
+  1615  00043A  EF1A  F002         	goto	i2u25_45
+  1616  00043E  508C               	movf	140,w,c	;volatile
+  1617  000440  0B01               	andlw	1
+  1618  000442  1002               	iorwf	(??_HandleInterruptInt0+1)^0,w,c
+  1619  000444  6E8C               	movwf	140,c	;volatile
+  1620                           
+  1621                           ;main.c: 207:         }else{
+  1622  000446  EF2F  F002         	goto	i2l86
+  1623  00044A                     i2l968:
+  1624                           
+  1625                           ;main.c: 209:             LATD = (LATD & 0b00000001) | ((LATD & 0b11111110)>>1);
+  1626  00044A  CF8C F001          	movff	3980,??_HandleInterruptInt0	;volatile
+  1627  00044E  90D8               	bcf	status,0,c
+  1628  000450  3201               	rrcf	??_HandleInterruptInt0^0,f,c
+  1629  000452  0E7F               	movlw	127
+  1630  000454  1601               	andwf	??_HandleInterruptInt0^0,f,c
+  1631  000456  508C               	movf	140,w,c	;volatile
+  1632  000458  0B01               	andlw	1
+  1633  00045A  1001               	iorwf	??_HandleInterruptInt0^0,w,c
+  1634  00045C  6E8C               	movwf	140,c	;volatile
+  1635  00045E                     i2l86:
+  1636  00045E  0012               	return		;funcret
+  1637  000460                     __end_of_HandleInterruptInt0:
+  1638                           	callstack 0
+  1639  0000                     
+  1640                           	psect	rparam
+  1641  0000                     
+  1642                           	psect	temp
+  1643  000045                     btemp:
+  1644                           	callstack 0
+  1645  000045                     	ds	1
+  1646  0000                     int$flags	set	btemp
+  1647  0000                     wtemp8	set	btemp+1
+  1648  0000                     ttemp5	set	btemp+1
+  1649  0000                     ttemp6	set	btemp+4
+  1650  0000                     ttemp7	set	btemp+8
+  1651                           
+  1652                           	psect	idloc
+  1653                           
+  1654                           ;Config register IDLOC0 @ 0x200000
+  1655                           ;	unspecified, using default values
+  1656  200000                     	org	2097152
+  1657  200000  FF                 	db	255
+  1658                           
+  1659                           ;Config register IDLOC1 @ 0x200001
+  1660                           ;	unspecified, using default values
+  1661  200001                     	org	2097153
+  1662  200001  FF                 	db	255
+  1663                           
+  1664                           ;Config register IDLOC2 @ 0x200002
+  1665                           ;	unspecified, using default values
+  1666  200002                     	org	2097154
+  1667  200002  FF                 	db	255
+  1668                           
+  1669                           ;Config register IDLOC3 @ 0x200003
+  1670                           ;	unspecified, using default values
+  1671  200003                     	org	2097155
+  1672  200003  FF                 	db	255
+  1673                           
+  1674                           ;Config register IDLOC4 @ 0x200004
+  1675                           ;	unspecified, using default values
+  1676  200004                     	org	2097156
+  1677  200004  FF                 	db	255
+  1678                           
+  1679                           ;Config register IDLOC5 @ 0x200005
+  1680                           ;	unspecified, using default values
+  1681  200005                     	org	2097157
+  1682  200005  FF                 	db	255
+  1683                           
+  1684                           ;Config register IDLOC6 @ 0x200006
+  1685                           ;	unspecified, using default values
+  1686  200006                     	org	2097158
+  1687  200006  FF                 	db	255
+  1688                           
+  1689                           ;Config register IDLOC7 @ 0x200007
+  1690                           ;	unspecified, using default values
+  1691  200007                     	org	2097159
+  1692  200007  FF                 	db	255
+  1693                           
+  1694                           	psect	config
+  1695                           
+  1696                           ; Padding undefined space
+  1697  300000                     	org	3145728
+  1698  300000  FF                 	db	255
+  1699                           
+  1700                           ;Config register CONFIG1H @ 0x300001
+  1701                           ;	Oscillator Selection bits
+  1702                           ;	OSC = HSPLL, HS oscillator, PLL enabled (Clock Frequency = 4 x FOSC1)
+  1703                           ;	Fail-Safe Clock Monitor Enable bit
+  1704                           ;	FCMEN = OFF, Fail-Safe Clock Monitor disabled
+  1705                           ;	Internal/External Oscillator Switchover bit
+  1706                           ;	IESO = OFF, Two-Speed Start-up disabled
+  1707  300001                     	org	3145729
+  1708  300001  06                 	db	6
+  1709                           
+  1710                           ;Config register CONFIG2L @ 0x300002
+  1711                           ;	Power-up Timer Enable bit
+  1712                           ;	PWRT = OFF, PWRT disabled
+  1713                           ;	Brown-out Reset Enable bits
+  1714                           ;	BOREN = OFF, Brown-out Reset disabled in hardware and software
+  1715                           ;	Brown-out Voltage bits
+  1716                           ;	BORV = 0x3, unprogrammed default
+  1717  300002                     	org	3145730
+  1718  300002  19                 	db	25
+  1719                           
+  1720                           ;Config register CONFIG2H @ 0x300003
+  1721                           ;	Watchdog Timer
+  1722                           ;	WDT = OFF, WDT disabled (control is placed on the SWDTEN bit)
+  1723                           ;	Watchdog Timer Postscale Select bits
+  1724                           ;	WDTPS = 0xF, unprogrammed default
+  1725  300003                     	org	3145731
+  1726  300003  1E                 	db	30
+  1727                           
+  1728                           ;Config register CONFIG3L @ 0x300004
+  1729                           ;	unspecified, using default values
+  1730                           ;	Processor Data Memory Mode Select bits
+  1731                           ;	MODE = 0x3, unprogrammed default
+  1732                           ;	Address Bus Width Select bits
+  1733                           ;	ADDRBW = 0x3, unprogrammed default
+  1734                           ;	Data Bus Width Select bit
+  1735                           ;	DATABW = 0x1, unprogrammed default
+  1736                           ;	External Bus Data Wait Enable bit
+  1737                           ;	WAIT = 0x1, unprogrammed default
+  1738  300004                     	org	3145732
+  1739  300004  F3                 	db	243
+  1740                           
+  1741                           ;Config register CONFIG3H @ 0x300005
+  1742                           ;	CCP2 MUX bit
+  1743                           ;	CCP2MX = 0x1, unprogrammed default
+  1744                           ;	ECCP MUX bit
+  1745                           ;	ECCPMX = 0x1, unprogrammed default
+  1746                           ;	Low-Power Timer1 Oscillator Enable bit
+  1747                           ;	LPT1OSC = OFF, Timer1 configured for higher power operation
+  1748                           ;	MCLR Pin Enable bit
+  1749                           ;	MCLRE = ON, MCLR pin enabled; RG5 input pin disabled
+  1750  300005                     	org	3145733
+  1751  300005  83                 	db	131
+  1752                           
+  1753                           ;Config register CONFIG4L @ 0x300006
+  1754                           ;	Stack Full/Underflow Reset Enable bit
+  1755                           ;	STVREN = 0x1, unprogrammed default
+  1756                           ;	Single-Supply ICSP Enable bit
+  1757                           ;	LVP = OFF, Single-Supply ICSP disabled
+  1758                           ;	Boot Block Size Select bits
+  1759                           ;	BBSIZ = 0x0, unprogrammed default
+  1760                           ;	Extended Instruction Set Enable bit
+  1761                           ;	XINST = OFF, Instruction set extension and Indexed Addressing mode disabled (Legacy mo
+      +                          de)
+  1762                           ;	Background Debugger Enable bit
+  1763                           ;	DEBUG = OFF, Background debugger disabled, RB6 and RB7 configured as general purpose I
+      +                          /O pins
+  1764  300006                     	org	3145734
+  1765  300006  81                 	db	129
+  1766                           
+  1767                           ; Padding undefined space
+  1768  300007                     	org	3145735
+  1769  300007  FF                 	db	255
+  1770                           
+  1771                           ;Config register CONFIG5L @ 0x300008
+  1772                           ;	unspecified, using default values
+  1773                           ;	Code Protection bit Block 0
+  1774                           ;	CP0 = 0x1, unprogrammed default
+  1775                           ;	Code Protection bit Block 1
+  1776                           ;	CP1 = 0x1, unprogrammed default
+  1777                           ;	Code Protection bit Block 2
+  1778                           ;	CP2 = 0x1, unprogrammed default
+  1779                           ;	Code Protection bit Block 3
+  1780                           ;	CP3 = 0x1, unprogrammed default
+  1781                           ;	Code Protection bit Block 4
+  1782                           ;	CP4 = 0x1, unprogrammed default
+  1783                           ;	Code Protection bit Block 5
+  1784                           ;	CP5 = 0x1, unprogrammed default
+  1785                           ;	Code Protection bit Block 6
+  1786                           ;	CP6 = 0x1, unprogrammed default
+  1787                           ;	Code Protection bit Block 7
+  1788                           ;	CP7 = 0x1, unprogrammed default
+  1789  300008                     	org	3145736
+  1790  300008  FF                 	db	255
+  1791                           
+  1792                           ;Config register CONFIG5H @ 0x300009
+  1793                           ;	unspecified, using default values
+  1794                           ;	Boot Block Code Protection bit
+  1795                           ;	CPB = 0x1, unprogrammed default
+  1796                           ;	Data EEPROM Code Protection bit
+  1797                           ;	CPD = 0x1, unprogrammed default
+  1798  300009                     	org	3145737
+  1799  300009  C0                 	db	192
+  1800                           
+  1801                           ;Config register CONFIG6L @ 0x30000A
+  1802                           ;	unspecified, using default values
+  1803                           ;	Write Protection bit Block 0
+  1804                           ;	WRT0 = 0x1, unprogrammed default
+  1805                           ;	Write Protection bit Block 1
+  1806                           ;	WRT1 = 0x1, unprogrammed default
+  1807                           ;	Write Protection bit Block 2
+  1808                           ;	WRT2 = 0x1, unprogrammed default
+  1809                           ;	Write Protection bit Block 3
+  1810                           ;	WRT3 = 0x1, unprogrammed default
+  1811                           ;	Write Protection bit Block 4
+  1812                           ;	WRT4 = 0x1, unprogrammed default
+  1813                           ;	Write Protection bit Block 5
+  1814                           ;	WRT5 = 0x1, unprogrammed default
+  1815                           ;	Write Protection bit Block 6
+  1816                           ;	WRT6 = 0x1, unprogrammed default
+  1817                           ;	Write Protection bit Block 7
+  1818                           ;	WRT7 = 0x1, unprogrammed default
+  1819  30000A                     	org	3145738
+  1820  30000A  FF                 	db	255
+  1821                           
+  1822                           ;Config register CONFIG6H @ 0x30000B
+  1823                           ;	unspecified, using default values
+  1824                           ;	Configuration Register Write Protection bit
+  1825                           ;	WRTC = 0x1, unprogrammed default
+  1826                           ;	Boot Block Write Protection bit
+  1827                           ;	WRTB = 0x1, unprogrammed default
+  1828                           ;	Data EEPROM Write Protection bit
+  1829                           ;	WRTD = 0x1, unprogrammed default
+  1830  30000B                     	org	3145739
+  1831  30000B  E0                 	db	224
+  1832                           
+  1833                           ;Config register CONFIG7L @ 0x30000C
+  1834                           ;	unspecified, using default values
+  1835                           ;	Table Read Protection bit Block 0
+  1836                           ;	EBTR0 = 0x1, unprogrammed default
+  1837                           ;	Table Read Protection bit Block 1
+  1838                           ;	EBTR1 = 0x1, unprogrammed default
+  1839                           ;	Table Read Protection bit Block 2
+  1840                           ;	EBTR2 = 0x1, unprogrammed default
+  1841                           ;	Table Read Protection bit Block 3
+  1842                           ;	EBTR3 = 0x1, unprogrammed default
+  1843                           ;	Table Read Protection bit Block 4
+  1844                           ;	EBTR4 = 0x1, unprogrammed default
+  1845                           ;	Table Read Protection bit Block 5
+  1846                           ;	EBTR5 = 0x1, unprogrammed default
+  1847                           ;	Table Read Protection bit Block 6
+  1848                           ;	EBTR6 = 0x1, unprogrammed default
+  1849                           ;	Table Read Protection bit Block 7
+  1850                           ;	EBTR7 = 0x1, unprogrammed default
+  1851  30000C                     	org	3145740
+  1852  30000C  FF                 	db	255
+  1853                           
+  1854                           ;Config register CONFIG7H @ 0x30000D
+  1855                           ;	unspecified, using default values
+  1856                           ;	Boot Block Table Read Protection bit
+  1857                           ;	EBTRB = 0x1, unprogrammed default
+  1858  30000D                     	org	3145741
+  1859  30000D  40                 	db	64
+  1860                           tosu	equ	0xFFF
+  1861                           tosh	equ	0xFFE
+  1862                           tosl	equ	0xFFD
+  1863                           stkptr	equ	0xFFC
+  1864                           pclatu	equ	0xFFB
+  1865                           pclath	equ	0xFFA
+  1866                           pcl	equ	0xFF9
+  1867                           tblptru	equ	0xFF8
+  1868                           tblptrh	equ	0xFF7
+  1869                           tblptrl	equ	0xFF6
+  1870                           tablat	equ	0xFF5
+  1871                           prodh	equ	0xFF4
+  1872                           prodl	equ	0xFF3
+  1873                           indf0	equ	0xFEF
+  1874                           postinc0	equ	0xFEE
+  1875                           postdec0	equ	0xFED
+  1876                           preinc0	equ	0xFEC
+  1877                           plusw0	equ	0xFEB
+  1878                           fsr0h	equ	0xFEA
+  1879                           fsr0l	equ	0xFE9
+  1880                           wreg	equ	0xFE8
+  1881                           indf1	equ	0xFE7
+  1882                           postinc1	equ	0xFE6
+  1883                           postdec1	equ	0xFE5
+  1884                           preinc1	equ	0xFE4
+  1885                           plusw1	equ	0xFE3
+  1886                           fsr1h	equ	0xFE2
+  1887                           fsr1l	equ	0xFE1
+  1888                           bsr	equ	0xFE0
+  1889                           indf2	equ	0xFDF
+  1890                           postinc2	equ	0xFDE
+  1891                           postdec2	equ	0xFDD
+  1892                           preinc2	equ	0xFDC
+  1893                           plusw2	equ	0xFDB
+  1894                           fsr2h	equ	0xFDA
+  1895                           fsr2l	equ	0xFD9
+  1896                           status	equ	0xFD8
+
+Data Sizes:
+    Strings     0
+    Constant    0
+    Data        22
+    BSS         8
+    Persistent  0
+    Stack       0
+
+Auto Spaces:
+    Space          Size  Autos    Used
+    COMRAM           94     38      68
+    BANK0           160      0       0
+    BANK1           256      0       0
+    BANK2           256      0       0
+    BANK3           256      0       0
+    BANK4           256      0       0
+    BANK5           256      0       0
+    BANK6           256      0       0
+    BANK7           256      0       0
+    BANK8           256      0       0
+    BANK9           256      0       0
+    BANK10          256      0       0
+    BANK11          256      0       0
+    BANK12          256      0       0
+    BANK13          256      0       0
+    BANK14          244      0       0
+    BANK15           96      0       0
+
+Pointer List with Targets:
+
+    None.
+
+Critical Paths under _main in COMRAM
+
+    _main->_handleDisplay
+    __init->_handleDisplay
+    _handleDisplay->___almod
+    ___almod->___aldiv
+
+Critical Paths under _HandleInterrupt in COMRAM
+
+    _HandleInterrupt->_HandleInterruptInt0
+    _HandleInteruptTimer->_HandleInteruptNormalTimer
+
+Critical Paths under _main in BANK0
+
+    None.
+
+Critical Paths under _HandleInterrupt in BANK0
+
+    None.
+
+Critical Paths under _main in BANK1
+
+    None.
+
+Critical Paths under _HandleInterrupt in BANK1
+
+    None.
+
+Critical Paths under _main in BANK2
+
+    None.
+
+Critical Paths under _HandleInterrupt in BANK2
+
+    None.
+
+Critical Paths under _main in BANK3
+
+    None.
+
+Critical Paths under _HandleInterrupt in BANK3
+
+    None.
+
+Critical Paths under _main in BANK4
+
+    None.
+
+Critical Paths under _HandleInterrupt in BANK4
+
+    None.
+
+Critical Paths under _main in BANK5
+
+    None.
+
+Critical Paths under _HandleInterrupt in BANK5
+
+    None.
+
+Critical Paths under _main in BANK6
+
+    None.
+
+Critical Paths under _HandleInterrupt in BANK6
+
+    None.
+
+Critical Paths under _main in BANK7
+
+    None.
+
+Critical Paths under _HandleInterrupt in BANK7
+
+    None.
+
+Critical Paths under _main in BANK8
+
+    None.
+
+Critical Paths under _HandleInterrupt in BANK8
+
+    None.
+
+Critical Paths under _main in BANK9
+
+    None.
+
+Critical Paths under _HandleInterrupt in BANK9
+
+    None.
+
+Critical Paths under _main in BANK10
+
+    None.
+
+Critical Paths under _HandleInterrupt in BANK10
+
+    None.
+
+Critical Paths under _main in BANK11
+
+    None.
+
+Critical Paths under _HandleInterrupt in BANK11
+
+    None.
+
+Critical Paths under _main in BANK12
+
+    None.
+
+Critical Paths under _HandleInterrupt in BANK12
+
+    None.
+
+Critical Paths under _main in BANK13
+
+    None.
+
+Critical Paths under _HandleInterrupt in BANK13
+
+    None.
+
+Critical Paths under _main in BANK14
+
+    None.
+
+Critical Paths under _HandleInterrupt in BANK14
+
+    None.
+
+Critical Paths under _main in BANK15
+
+    None.
+
+Critical Paths under _HandleInterrupt in BANK15
+
+    None.
+
+Call Graph Tables:
+
+ ---------------------------------------------------------------------------------
+ (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+ ---------------------------------------------------------------------------------
+ (0) _main                                                 0     0      0    3504
+                      _handleDisplay
+                               _init
+ ---------------------------------------------------------------------------------
+ (1) _init                                                 0     0      0    1752
+                              __init
+                       _setTimerInit
+                         _start_game
+ ---------------------------------------------------------------------------------
+ (2) _start_game                                           0     0      0       0
+ ---------------------------------------------------------------------------------
+ (2) _setTimerInit                                         0     0      0       0
+ ---------------------------------------------------------------------------------
+ (2) __init                                                0     0      0    1752
+                      _handleDisplay
+ ---------------------------------------------------------------------------------
+ (3) _handleDisplay                                       10    10      0    1752
+                                             28 COMRAM    10    10      0
+                            ___aldiv
+                            ___almod
+ ---------------------------------------------------------------------------------
+ (4) ___almod                                             10     2      8     904
+                                             18 COMRAM    10     2      8
+                            ___aldiv (ARG)
+ ---------------------------------------------------------------------------------
+ (4) ___aldiv                                             14     6      8     756
+                                              4 COMRAM    14     6      8
+ ---------------------------------------------------------------------------------
+ Estimated maximum stack depth 4
+ ---------------------------------------------------------------------------------
+ (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+ ---------------------------------------------------------------------------------
+ (5) _HandleInterrupt                                      0     0      0       0
+                _HandleInterruptInt0
+                _HandleInteruptTimer
+                     i2_setTimerInit
+ ---------------------------------------------------------------------------------
+ (6) i2_setTimerInit                                       0     0      0       0
+ ---------------------------------------------------------------------------------
+ (6) _HandleInteruptTimer                                  0     0      0       0
+          _HandleInteruptNormalTimer
+ ---------------------------------------------------------------------------------
+ (7) _HandleInteruptNormalTimer                            2     2      0       0
+                                              0 COMRAM     2     2      0
+ ---------------------------------------------------------------------------------
+ (6) _HandleInterruptInt0                                  4     4      0       0
+                                              0 COMRAM     4     4      0
+ ---------------------------------------------------------------------------------
+ Estimated maximum stack depth 7
+ ---------------------------------------------------------------------------------
+
+ Call Graph Graphs:
+
+ _main (ROOT)
+   _handleDisplay
+     ___aldiv
+     ___almod
+       ___aldiv (ARG)
+   _init
+     __init
+       _handleDisplay
+         ___aldiv
+         ___almod
+           ___aldiv (ARG)
+     _setTimerInit
+     _start_game
+
+ _HandleInterrupt (ROOT)
+   _HandleInterruptInt0
+   _HandleInteruptTimer
+     _HandleInteruptNormalTimer
+   i2_setTimerInit
+
+ Address spaces:
+Name               Size   Autos  Total    Cost      Usage
+BIGRAM             EF3      0       0      38        0.0%
+EEDATA             400      0       0       0        0.0%
+BITBANK13          100      0       0      31        0.0%
+BANK13             100      0       0      32        0.0%
+BITBANK12          100      0       0      29        0.0%
+BANK12             100      0       0      30        0.0%
+BITBANK11          100      0       0      27        0.0%
+BANK11             100      0       0      28        0.0%
+BITBANK10          100      0       0      25        0.0%
+BANK10             100      0       0      26        0.0%
+BITBANK9           100      0       0      23        0.0%
+BANK9              100      0       0      24        0.0%
+BITBANK8           100      0       0      21        0.0%
+BANK8              100      0       0      22        0.0%
+BITBANK7           100      0       0      19        0.0%
+BANK7              100      0       0      20        0.0%
+BITBANK6           100      0       0      17        0.0%
+BANK6              100      0       0      18        0.0%
+BITBANK5           100      0       0      15        0.0%
+BANK5              100      0       0      16        0.0%
+BITBANK4           100      0       0      13        0.0%
+BANK4              100      0       0      14        0.0%
+BITBANK3           100      0       0      11        0.0%
+BANK3              100      0       0      12        0.0%
+BITBANK2           100      0       0       9        0.0%
+BANK2              100      0       0      10        0.0%
+BITBANK1           100      0       0       7        0.0%
+BANK1              100      0       0       8        0.0%
+BITBANK14           F4      0       0      33        0.0%
+BANK14              F4      0       0      34        0.0%
+BITBANK0            A0      0       0       4        0.0%
+BANK0               A0      0       0       5        0.0%
+BITBANK15           60      0       0      35        0.0%
+BANK15              60      0       0      36        0.0%
+BIGRAM_1            60      0       0      37        0.0%
+BITCOMRAM           5E      0       0       0        0.0%
+COMRAM              5E     26      44       1       72.3%
+BITSFR_5             0      0       0     200        0.0%
+SFR_5                0      0       0     200        0.0%
+BITSFR_4             0      0       0     200        0.0%
+SFR_4                0      0       0     200        0.0%
+BITSFR_3             0      0       0     200        0.0%
+SFR_3                0      0       0     200        0.0%
+BITSFR_2             0      0       0     200        0.0%
+SFR_2                0      0       0     200        0.0%
+BITSFR_1             0      0       0     200        0.0%
+SFR_1                0      0       0     200        0.0%
+BITSFR               0      0       0     200        0.0%
+SFR                  0      0       0     200        0.0%
+STACK                0      0       0       2        0.0%
+NULL                 0      0       0       0        0.0%
+ABS                  0      0      44       6        0.0%
+DATA                 0      0      44       3        0.0%
+CODE                 0      0       0       0        0.0%
+
+
+Microchip Technology PIC18 Macro Assembler V2.30 build 20200825195618 
+Symbol Table                                                                                   Sat Apr 26 17:15:09 2025
+
+                                l51 01D6                                  l60 0628  
+                                l63 0638                                  l57 05F8  
+                                l66 05A2                                  l99 0614  
+      __size_of_HandleInteruptTimer 003C        __size_of_HandleInterruptInt0 0090  
+                               l184 02E2                                 l197 03CE  
+                               l892 0620                                 l990 01D8  
+                               l894 0634                                 l992 01DC  
+                               l994 01EA                                 l996 01FA  
+                               l998 01FE                                 u300 020C  
+                               u301 0208                                 u310 0246  
+                               u311 0242                                 u320 0268  
+                               u400 03AE                                 u321 0264  
+                               u401 03AA                                 u330 0290  
+                               u410 0154                                 u331 028C  
+                               u411 0150                                 u340 02C2  
+                               u420 017E                                 u341 02BE  
+                               u421 017A                                 u350 02F6  
+                               u430 01AA                                 u351 02F2  
+                               u431 01A6                                 u360 0318  
+                               u440 05F8                                 u361 0314  
+                               u441 05F4                                 u290 01EA  
+                               u370 033E                                 u291 01E6  
+                               u371 033A                                 u380 0360  
+                               u381 035C                                 u390 037E  
+                               u391 037A                      i2_setTimerInit 062A  
+                               wreg 000FE8                                l1000 020C  
+                              l1010 024E                                l1002 021C  
+                              l1020 02A0                                l1012 025A  
+                              l1004 0220                                l1100 05E2  
+                              l1030 02D2                                l1022 02A2  
+                              l1014 0268                                l1006 0230  
+                              l1102 05E6                                l1110 0582  
+                              l1024 02AC                                l1016 0272  
+                              l1008 0246                                l1040 0306  
+                              l1120 058C                                l1112 0584  
+                              l1104 056C                                l1018 0290  
+                              l1026 02B2                                l1050 0346  
+                              l1042 030A                                l1034 02E4  
+                              l1130 0598                                l1122 058E  
+                              l1114 0586                                l1106 0570  
+                              l1028 02C2                                l1060 0398  
+                              l1052 0352                                l1044 0318  
+                              l1036 02E8                                l1132 059C  
+                              l1124 0590                                l1116 0588  
+                              l1108 0580                                l1054 0360  
+                              l1062 039E                                l1046 0328  
+                              l1038 02F6                                l1070 0012  
+                              l1134 059E                                l1126 0594  
+                              l1118 058A                                l1064 03AE  
+                              l1056 037E                                l1048 033E  
+                              l1080 016C                                l1072 012E  
+                              l1128 0596                                l1136 0610  
+                              l1066 03BE                                l1058 038E  
+                              l1090 01AE                                l1082 017E  
+                              l1074 0142                                l1092 01C2  
+                              l1084 0182                                l1076 0154  
+                              l1094 01C6                                l1086 0196  
+                              l1078 0158                                l1088 01AA  
+                              l1096 05DA                                l1098 05DE  
+                              _LATD 000F8C                                _LATH 000F90  
+                              _LATJ 000F91                                i2l60 0632  
+                              i2l70 04CA                                i2l73 04EA  
+                              i2l86 045E                                i2l94 052C  
+                              i2l79 056A                                _main 0610  
+                              _init 056C                                _size 0039  
+                              indf2 000FDF                                fsr1l 000FE1  
+                              fsr2l 000FD9                                btemp 0045  
+                              start 000E                        ___param_bank 000000  
+                   __end_of___aldiv 02E4              __end_ofi2_setTimerInit 0634  
+                   __end_of___almod 03D0                               ?_main 0001  
+                             ?_init 0001                               i2l900 0484  
+                             i2l910 04DC                               i2l902 048C  
+                             i2l912 04E4                               i2l904 049E  
+                             i2l906 04A6                               i2l908 04B4  
+                             i2l950 054A                               i2l960 03F2  
+                             i2l952 0550                               i2l962 03FE  
+                             i2l954 0562                               i2l946 0530  
+                             i2l970 062A                               i2l964 0402  
+                             i2l956 03D0                               i2l948 0542  
+                             i2l980 0506                               i2l972 04EE  
+                             i2l966 0424                               i2l958 03DE  
+                             i2l982 0518                               i2l974 04FC  
+                             i2l968 044A                               i2l896 0460  
+                             i2l984 0526                               i2l976 04FE  
+                             i2l898 0472                               i2l986 0528  
+                             i2l978 0502                               _TMR0H 000FD7  
+                             _TMR0L 000FD6                               _TRISB 000F93  
+                             _TRISD 000F95                               _TRISH 000F99  
+                             _TRISJ 000F9A                 handleDisplay@digit0 0025  
+               handleDisplay@digit1 0023                 handleDisplay@digit2 0021  
+               handleDisplay@digit3 001F                               __init 05DA  
+                             _score 003B                               tablat 000FF5  
+                             ttemp5 0046                               ttemp6 0049  
+                             ttemp7 004D                               status 000FD8  
+                             wtemp8 0046            _score_decrease_countdown 0037  
+                   __initialization 05A4                        __end_of_main 0620  
+                      __end_of_init 05A4                   ??_HandleInterrupt 0005  
+                            ??_main 0027                     ?i2_setTimerInit 0001  
+                            ??_init 0027                       __activetblptr 000000  
+                            ?__init 0001                           ??___aldiv 000D  
+                         ??___almod 001B                              _digits 0027  
+                 _gravity_countdown 0035                              clear_0 05CA  
+                      __pdataCOMRAM 0027                              tblptrh 000FF7  
+                            tblptrl 000FF6                              tblptru 000FF8  
+                        __accesstop 0060             __end_of__initialization 05D0  
+               _HandleInteruptTimer 0530                 _HandleInterruptInt0 03D0  
+             _initializationCounter 0031                       ___rparam_used 000001  
+                    __pcstackCOMRAM 0001                       __end_of__init 05FA  
+              ?_HandleInteruptTimer 0001                ?_HandleInterruptInt0 0001  
+             __end_of_handleDisplay 01D8          ?_HandleInteruptNormalTimer 0001  
+                           ??__init 0027               ??_HandleInteruptTimer 0003  
+             ??_HandleInterruptInt0 0001                       ?_setTimerInit 0001  
+ __end_of_HandleInteruptNormalTimer 04EC                             i2u20_40 04DC  
+                           i2u20_41 04D8                             i2u21_40 0542  
+                           i2u21_41 053E                             i2u22_40 0562  
+                           i2u22_41 055E                             i2u23_40 03DE  
+                           i2u23_41 03DA                             i2u24_40 03F2  
+                           i2u24_41 03EE                             i2u17_40 0484  
+                           i2u17_41 0480                             i2u25_44 0438  
+                           i2u25_45 0434                             i2u18_40 049E  
+                           i2u26_40 04FC                             i2u18_41 049A  
+                           i2u26_41 04F8                             i2u19_40 04B4  
+                           i2u27_40 0518                             i2u19_41 04B0  
+                           i2u27_41 0514                             i2u28_40 0526  
+                           i2u28_41 0522                     _HandleInterrupt 0008  
+                           __Hparam 0000                             __Lparam 0000  
+                  ??i2_setTimerInit 0001                             ___aldiv 01D8  
+                           ___almod 02E4                      ??_setTimerInit 0005  
+                           __pcinit 05A4                             __ramtop 1000  
+                           __ptext0 0610                             __ptext1 056C  
+                           __ptext2 0634                             __ptext3 0620  
+                           __ptext4 05DA                             __ptext5 0012  
+                           __ptext6 02E4                             __ptext7 01D8  
+                           __ptext9 062A                           _T0CONbits 000FD5  
+                  ___aldiv@dividend 0005                      __pintcode_body 04EC  
+              end_of_initialization 05D0                             int_func 04EC  
+                  ___aldiv@quotient 000F                             postdec1 000FE5  
+                           postinc0 000FEE                        _displayIndex 0041  
+           __end_of_HandleInterrupt 0530                          _start_game 0634  
+                        _totalScore 003D                       __pidataCOMRAM 05FA  
+       ??_HandleInteruptNormalTimer 0001                 start_initialization 05A4  
+              __end_of_setTimerInit 062A                         __pbssCOMRAM 003D  
+                  ?_HandleInterrupt 0001                         ?_start_game 0001  
+         _HandleInteruptNormalTimer 0460              __size_of_handleDisplay 01C6  
+       __end_of_HandleInteruptTimer 056C         __end_of_HandleInterruptInt0 0460  
+                         __pintcode 0008                            ?___aldiv 0005  
+                          ?___almod 0013                    ___almod@dividend 0013  
+                    __size_of__init 0020                     ___aldiv@divisor 0009  
+                   ___aldiv@counter 000D                 __size_of_start_game 0006  
+                     _handleDisplay 0012               __size_of_setTimerInit 000A  
+                         copy_data0 05B8                            __Hrparam 0000  
+                          __Lrparam 0000                    __size_of___aldiv 010C  
+                  __size_of___almod 00EC                        _setTimerInit 0620  
+                    ?_handleDisplay 0001             __size_ofi2_setTimerInit 000A  
+                       _initialized 0043                            __ptext10 0530  
+                          __ptext11 0460                            __ptext12 03D0  
+                   ___almod@divisor 0017                     ___almod@counter 001B  
+                     __size_of_main 0010                       __size_of_init 0038  
+                          int$flags 0045  __size_of_HandleInteruptNormalTimer 008C  
+                        _INTCONbits 000FF2                        ??_start_game 0005  
+                          intlevel2 0000                     ??_handleDisplay 001D  
+                __end_of_start_game 063A                        ___aldiv@sign 000E  
+                   _blink_countdown 0033                        ___almod@sign 001C  
+          __size_of_HandleInterrupt 0528  
